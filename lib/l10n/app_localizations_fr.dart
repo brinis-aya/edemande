@@ -9,8 +9,29 @@ class AppLocalizationsFr extends AppLocalizations {
   AppLocalizationsFr([String locale = 'fr']) : super(locale);
 
   @override
-  String get hello => 'Bonjour!';
+  String get login => 'Connexion';
 
   @override
-  String get welcome => 'Bienvenue sur eDemande';
+  String get signInToContinue => 'Connectez-vous pour continuer';
+
+  @override
+  String get email => 'Adresse e-mail';
+
+  @override
+  String get password => 'Mot de passe';
+
+  @override
+  String get forgotPassword => 'Mot de passe oublié ?';
+
+  @override
+  String get edemande => 'EDEMANDE';
+
+  @override
+  String get french => 'Français';
+
+  @override
+  String get english => 'Anglais';
+
+  @override
+  String get pageContent => 'Contenu de la page';
 }

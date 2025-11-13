@@ -98,17 +98,59 @@ abstract class AppLocalizations {
     Locale('fr'),
   ];
 
-  /// No description provided for @hello.
+  ///
   ///
   /// In en, this message translates to:
-  /// **'Hello!'**
-  String get hello;
+  /// **'Login'**
+  String get login;
 
-  /// No description provided for @welcome.
+  ///
   ///
   /// In en, this message translates to:
-  /// **'Welcome to eDemande'**
-  String get welcome;
+  /// **'Sign in to continue'**
+  String get signInToContinue;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get email;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get password;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot Password?'**
+  String get forgotPassword;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'EDEMANDE'**
+  String get edemande;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'French'**
+  String get french;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get english;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'page Content'**
+  String get pageContent;
 }
 
 class _AppLocalizationsDelegate

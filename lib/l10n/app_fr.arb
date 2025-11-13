@@ -1,5 +1,39 @@
 {
   "@@locale": "fr",
-  "hello": "Bonjour!",
-  "welcome": "Bienvenue sur eDemande"
+  "login": "Connexion",
+  "@login": {
+    "description": ""
+  },
+  "signInToContinue": "Connectez-vous pour continuer",
+  "@signInToContinue": {
+    "description": ""
+  },
+  "email": "Adresse e-mail",
+  "@email": {
+    "description": ""
+  },
+  "password": "Mot de passe",
+  "@password": {
+    "description": ""
+  },
+  "forgotPassword": "Mot de passe oublié ?",
+  "@forgotPassword": {
+    "description": ""
+  },
+  "edemande": "EDEMANDE",
+  "@edemande": {
+    "description": ""
+  },
+    "french": "Français",
+  "@french": {
+    "description": ""
+  },
+    "english": "Anglais",
+  "@english": {
+    "description": ""
+  },
+   "pageContent": "Contenu de la page",
+  "@pageContent": {
+    "description": ""
+  }
 }

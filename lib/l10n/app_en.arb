@@ -1,5 +1,39 @@
 {
   "@@locale": "en",
-  "hello": "Hello!",
-  "welcome": "Welcome to eDemande"
+  "login": "Login",
+  "@login": {
+    "description": ""
+  },
+  "signInToContinue": "Sign in to continue",
+  "@signInToContinue": {
+    "description": ""
+  },
+  "email": "Email",
+  "@email": {
+    "description": ""
+  },
+  "password": "Password",
+  "@password": {
+    "description": ""
+  },
+  "forgotPassword": "Forgot Password?",
+  "@forgotPassword": {
+    "description": ""
+  },
+  "edemande": "EDEMANDE",
+  "@edemande": {
+    "description": ""
+  },
+    "french": "French",
+  "@french": {
+    "description": ""
+  },
+    "english": "English",
+  "@english": {
+    "description": ""
+  },
+   "pageContent": "page Content",
+  "@pageContent": {
+    "description": ""
+  }
 }
