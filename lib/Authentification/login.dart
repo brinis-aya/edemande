@@ -1,7 +1,6 @@
 import 'package:edemande/CustomWidgets/custom_button.dart';
 import 'package:edemande/CustomWidgets/custom_textfield.dart';
 import 'package:edemande/CustomWidgets/custom_title_style.dart';
-import 'package:edemande/Localization/language_selector.dart';
 import 'package:edemande/Theme/colors/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:edemande/l10n/app_localizations.dart';
@@ -18,7 +17,8 @@ class Login extends StatelessWidget {
     final double basePadding = isDesktop
         ? size.width * 0.10
         : size.width * 0.12; // reduced a bit
-    final double verticalPadding = isDesktop ? 50 : 40;
+    //final double verticalPadding = isDesktop ? 50 : 40;
+    final double topPadding = isDesktop ? 10 : 30;
     final double logoSize = isDesktop ? 150 : 120;
     final double fontSizeTitle = isDesktop ? 22 : 20;
     final double fontSizeText = isDesktop ? 14 : 13;
@@ -29,9 +29,11 @@ class Login extends StatelessWidget {
 
       return Container(
         color: AppColors.backgroundLight,
-        padding: EdgeInsets.symmetric(
-          horizontal: basePadding,
-          vertical: verticalPadding,
+        padding: EdgeInsets.fromLTRB(
+          basePadding, // Left
+          topPadding, // Top
+          basePadding, // Right
+          0, // Bottom (
         ),
         child: SingleChildScrollView(
           child: Padding(
@@ -86,11 +88,6 @@ class Login extends StatelessWidget {
                       ),
                     ),
                     SizedBox(height: bottomPadding),
-                    // Language selector at bottom-left
-                    Align(
-                      alignment: Alignment.centerLeft,
-                      child: LanguageSelector(),
-                    ),
                   ],
                 ),
               ),

@@ -3,6 +3,7 @@ import 'package:edemande/Acteurs/ChefService/chef_service.dart';
 import 'package:edemande/Acteurs/Etudiant/etudiant.dart';
 import 'package:edemande/Acteurs/ViceDoyen/vice_doyen.dart';
 import 'package:edemande/Authentification/login.dart';
+import 'package:edemande/Authentification/role_selection.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:edemande/l10n/app_localizations.dart';
@@ -66,13 +67,14 @@ class _MyAppState extends State<MyApp> {
       ],
 
       routes: {
+        '/login': (context) => const Login(),
         '/vice_doyen': (context) => const ViceDoyen(),
         '/etudiant': (context) => const Etudiant(),
         '/chef_service': (context) => const ChefService(),
         '/assistante': (context) => const Assistante(),
       },
 
-      home: const Login(),
+      home: const RoleSelection(),
     );
   }
 }

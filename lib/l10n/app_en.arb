@@ -35,5 +35,26 @@
    "pageContent": "page Content",
   "@pageContent": {
     "description": ""
+  },
+  
+  "responsable": "Responsible",
+  "@responsable": {
+    "description": ""
+  },
+
+  "agent": "Agent",
+  "@agent": {
+    "description": ""
+  },
+
+  "demandeur": "Requester",
+  "@demandeur": {
+    "description": ""
+  },
+
+  "chooseYourRole": "Choose your role",
+  "@chooseYourRole": {
+    "description": ""
   }
+
 }

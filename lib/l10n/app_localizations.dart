@@ -151,6 +151,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'page Content'**
   String get pageContent;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'Responsible'**
+  String get responsable;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'Agent'**
+  String get agent;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'Requester'**
+  String get demandeur;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your role'**
+  String get chooseYourRole;
 }
 
 class _AppLocalizationsDelegate

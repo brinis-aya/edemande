@@ -34,4 +34,16 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get pageContent => 'Contenu de la page';
+
+  @override
+  String get responsable => 'Responsable';
+
+  @override
+  String get agent => 'Agent';
+
+  @override
+  String get demandeur => 'Demandeur';
+
+  @override
+  String get chooseYourRole => 'Choisissez votre rôle';
 }

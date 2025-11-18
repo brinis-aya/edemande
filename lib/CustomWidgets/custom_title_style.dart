@@ -7,11 +7,15 @@ class CustomTitleStyle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final size = MediaQuery.of(context).size;
+    final bool isDesktop = size.width > 800;
     return Text(
       titleText,
       textAlign: TextAlign.center,
       style: TextStyle(
-        fontSize: 40,
+        fontSize: isDesktop
+            ? 40 // large screens
+            : 30,
         fontWeight: FontWeight.bold,
         color: AppColors.titlesText,
       ),

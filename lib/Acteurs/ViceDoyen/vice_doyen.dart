@@ -1,4 +1,5 @@
 import 'package:edemande/CustomWidgets/custom_appbar.dart';
+import 'package:edemande/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:edemande/Theme/colors/app_colors.dart';
 
@@ -17,7 +18,7 @@ class ViceDoyen extends StatelessWidget {
           Expanded(
             child: Center(
               child: Text(
-                "Page Content",
+                AppLocalizations.of(context)!.pageContent,
                 style: TextStyle(color: AppColors.contentText, fontSize: 18),
               ),
             ),
