@@ -4,12 +4,14 @@ import 'package:edemande/Acteurs/Etudiant/etudiant.dart';
 import 'package:edemande/Acteurs/ViceDoyen/vice_doyen.dart';
 import 'package:edemande/Authentification/login.dart';
 import 'package:edemande/Authentification/role_selection.dart';
+import 'package:edemande/Authentification/email_request.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:edemande/l10n/app_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'firebase_options.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -22,11 +24,29 @@ Future<void> main() async {
   String? savedMatricule = prefs.getString('loggedInUser');
   String? savedRole = prefs.getString('role');
 
-  runApp(MyApp(
-    initialRoute: savedMatricule != null && savedRole != null
-        ? getHomeRoute(savedRole)
-        : '/role_selection',
-  ));
+  String initialRoute = '/role_selection';
+
+  if (savedMatricule != null && savedRole != null) {
+    if (savedRole == 'etudiant') {
+      // Check if email is set
+      final doc = await FirebaseFirestore.instance
+          .collection("users")
+          .doc(savedMatricule)
+          .get();
+      final data = doc.data();
+      final email = data?['mail'] ?? '';
+
+      if (email.isEmpty) {
+        initialRoute = '/email_request';
+      } else {
+        initialRoute = getHomeRoute(savedRole);
+      }
+    } else {
+      initialRoute = getHomeRoute(savedRole);
+    }
+  }
+
+  runApp(MyApp(initialRoute: initialRoute, matricule: savedMatricule));
 }
 
 String getHomeRoute(String role) {
@@ -44,7 +64,8 @@ String getHomeRoute(String role) {
 
 class MyApp extends StatefulWidget {
   final String initialRoute;
-  const MyApp({super.key, required this.initialRoute});
+  final String? matricule;
+  const MyApp({super.key, required this.initialRoute, this.matricule});
 
   static void setLocale(BuildContext context, Locale newLocale) {
     _MyAppState? state = context.findAncestorStateOfType<_MyAppState>();
@@ -101,7 +122,7 @@ class _MyAppState extends State<MyApp> {
         '/chef_service': (context) => const ChefService(),
         '/assistante': (context) => const Assistante(),
         '/role_selection': (context) => const RoleSelection(),
-        '/login': (context) => const Login(selectedRole: 'etudiant'), // placeholder
+        '/email_request': (context) => EmailRequest(matricule: widget.matricule!),
       },
     );
   }

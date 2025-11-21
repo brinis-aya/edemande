@@ -8,3 +8,7 @@ TODO LIST :
 **7. get run of suffer msg**
 **8. app logo in the navigator** 9. resolveing shared prefrences problems
 **10.collaborate in github**
+
++++++++++++++++++++++++++++++++++++
+
+**11 add logout button

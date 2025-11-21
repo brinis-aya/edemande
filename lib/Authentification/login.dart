@@ -6,6 +6,7 @@ import 'package:edemande/Theme/colors/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:edemande/l10n/app_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'email_request.dart'; // new email request screen
 
 class Login extends StatefulWidget {
   final String selectedRole;
@@ -23,17 +24,11 @@ class _LoginState extends State<Login> {
   bool isLoading = false;
 
   void showError(String message) {
-  // Supprime toute snackbar active avant d’en montrer une nouvelle
-  ScaffoldMessenger.of(context).hideCurrentSnackBar();
-
-  ScaffoldMessenger.of(context).showSnackBar(
-    SnackBar(
-      content: Text(message),
-      duration: const Duration(seconds: 3), // tu peux ajuster la durée
-    ),
-  );
-}
-
+    ScaffoldMessenger.of(context).hideCurrentSnackBar();
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(message), duration: const Duration(seconds: 3)),
+    );
+  }
 
   Future<void> handleFailedAttempt(SharedPreferences prefs, String matricule, int attempts) async {
     attempts++;
@@ -57,7 +52,8 @@ class _LoginState extends State<Login> {
       int diff = DateTime.now().millisecondsSinceEpoch - lastFailTime;
       if (diff < 15 * 60 * 1000) {
         showError(
-            "Vous avez atteint le nombre maximum d'essais. Réessayez dans ${((15 * 60 * 1000 - diff) / 60000).ceil()} minutes.");
+          "Vous avez atteint le nombre maximum d'essais. Réessayez dans ${((15 * 60 * 1000 - diff) / 60000).ceil()} minutes."
+        );
         return;
       } else {
         await prefs.setInt('login_attempts_$matricule', 0);
@@ -111,22 +107,36 @@ class _LoginState extends State<Login> {
 
       setState(() => isLoading = false);
 
+      // 🔹 STUDENT EMAIL CHECK
+      if (role == "etudiant") {
+        final email = data["mail"] ?? "";
+        if (email.isEmpty) {
+          // Navigate to email request page first
+          Navigator.pushReplacement(
+            context,
+            MaterialPageRoute(
+              builder: (_) => EmailRequest(matricule: matricule),
+            ),
+          );
+          return;
+        }
+      }
+
+      // Navigate to main page
       switch (role) {
-  case "etudiant":
-    Navigator.pushNamedAndRemoveUntil(
-        context, "/etudiant", (Route<dynamic> route) => false);
-    break;
-  case "agent":
-    Navigator.pushNamedAndRemoveUntil(
-        context, "/assistante", (Route<dynamic> route) => false);
-    break;
-  case "responsable":
-    Navigator.pushNamedAndRemoveUntil(
-        context, "/vice_doyen", (Route<dynamic> route) => false);
-    break;
-}
-
-
+        case "etudiant":
+          Navigator.pushNamedAndRemoveUntil(
+              context, "/etudiant", (Route<dynamic> route) => false);
+          break;
+        case "agent":
+          Navigator.pushNamedAndRemoveUntil(
+              context, "/assistante", (Route<dynamic> route) => false);
+          break;
+        case "responsable":
+          Navigator.pushNamedAndRemoveUntil(
+              context, "/vice_doyen", (Route<dynamic> route) => false);
+          break;
+      }
     } catch (e) {
       setState(() => isLoading = false);
       showError("Erreur : $e");
@@ -159,40 +169,30 @@ class _LoginState extends State<Login> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-                    CustomTitleStyle(
-                      titleText: AppLocalizations.of(context)!.login,
-                    ),
+                    CustomTitleStyle(titleText: AppLocalizations.of(context)!.login),
                     SizedBox(height: isDesktop ? 10 : 8),
                     Text(
                       AppLocalizations.of(context)!.signInToContinue,
-                      style: TextStyle(
-                        fontSize: fontSizeText,
-                        color: AppColors.titlesText,
-                      ),
+                      style: TextStyle(fontSize: fontSizeText, color: AppColors.titlesText),
                     ),
                     SizedBox(height: isDesktop ? 45 : 30),
-
                     CustomTextField(
                       hintText: "Matricule",
                       controller: matriculeController,
                     ),
                     const SizedBox(height: 20),
-
                     CustomTextField(
                       hintText: AppLocalizations.of(context)!.password,
                       controller: passwordController,
                       obscureText: true,
                     ),
-
                     SizedBox(height: isDesktop ? 40 : 30),
-
                     isLoading
                         ? const CircularProgressIndicator()
                         : CustomButton(
                             buttonText: AppLocalizations.of(context)!.login,
                             onPressed: loginUser,
                           ),
-
                     const SizedBox(height: 25),
                     GestureDetector(
                       onTap: () {},
@@ -225,11 +225,7 @@ class _LoginState extends State<Login> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Image.asset(
-                "assets/icons/AppIcon.png",
-                width: logoSize,
-                height: logoSize,
-              ),
+              Image.asset("assets/icons/AppIcon.png", width: logoSize, height: logoSize),
               SizedBox(height: isDesktop ? 10 : 20),
               Text(
                 AppLocalizations.of(context)!.edemande,
@@ -249,15 +245,8 @@ class _LoginState extends State<Login> {
     return Scaffold(
       backgroundColor: AppColors.backgroundLight,
       body: isDesktop
-          ? Row(
-              children: [
-                Expanded(flex: 1, child: loginForm()),
-                Expanded(flex: 1, child: logoSection()),
-              ],
-            )
-          : SingleChildScrollView(
-              child: Column(children: [logoSection(), loginForm()]),
-            ),
+          ? Row(children: [Expanded(flex: 1, child: loginForm()), Expanded(flex: 1, child: logoSection())])
+          : SingleChildScrollView(child: Column(children: [logoSection(), loginForm()])),
     );
   }
 }
