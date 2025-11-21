@@ -4,6 +4,7 @@ import 'package:edemande/Localization/language_selector.dart';
 import 'package:edemande/Theme/colors/app_colors.dart';
 import 'package:edemande/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'login.dart';
 
 class RoleSelection extends StatelessWidget {
   const RoleSelection({super.key});
@@ -16,7 +17,6 @@ class RoleSelection extends StatelessWidget {
     final double basePadding = isDesktop
         ? size.width * 0.10
         : size.width * 0.12;
-    //final double verticalPadding = isDesktop ? 100 : 40;
     final double topPadding = isDesktop ? 10 : 30;
     final double logoSize = isDesktop ? 150 : 120;
     final double fontSizeTitle = isDesktop ? 22 : 20;
@@ -25,10 +25,10 @@ class RoleSelection extends StatelessWidget {
       return Container(
         color: AppColors.backgroundLight,
         padding: EdgeInsets.fromLTRB(
-          basePadding, // Left
-          topPadding, // Top
-          basePadding, // Right
-          0, // Bottom (
+          basePadding,
+          topPadding,
+          basePadding,
+          0,
         ),
         child: Center(
           child: ConstrainedBox(
@@ -41,28 +41,46 @@ class RoleSelection extends StatelessWidget {
                     titleText: AppLocalizations.of(context)!.chooseYourRole,
                   ),
                   SizedBox(height: isDesktop ? 70 : 40),
+
                   CustomButton(
                     buttonText: AppLocalizations.of(context)!.demandeur,
                     onPressed: () {
-                      Navigator.pushNamed(context, '/login');
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const Login(selectedRole: "etudiant"),
+                        ),
+                      );
                     },
                   ),
                   SizedBox(height: isDesktop ? 20 : 15),
+
                   CustomButton(
                     buttonText: AppLocalizations.of(context)!.agent,
                     onPressed: () {
-                      Navigator.pushNamed(context, '/login');
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const Login(selectedRole: "agent"),
+                        ),
+                      );
                     },
                   ),
                   SizedBox(height: isDesktop ? 20 : 15),
+
                   CustomButton(
                     buttonText: AppLocalizations.of(context)!.responsable,
                     onPressed: () {
-                      Navigator.pushNamed(context, '/login');
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const Login(selectedRole: "responsable"),
+                        ),
+                      );
                     },
                   ),
                   SizedBox(height: isDesktop ? 50 : 20),
-                  // Language selector at bottom-left
+
                   LanguageSelector(),
                 ],
               ),
