@@ -1,7 +1,7 @@
-import 'package:edemande/Acteurs/Assistante/assistante.dart';
-import 'package:edemande/Acteurs/ChefService/chef_service.dart';
-import 'package:edemande/Acteurs/Etudiant/etudiant.dart';
-import 'package:edemande/Acteurs/ViceDoyen/vice_doyen.dart';
+//import 'package:edemande/Acteurs/Assistante/assistante.dart';
+//import 'package:edemande/Acteurs/ChefService/chef_service.dart';
+//import 'package:edemande/Acteurs/Etudiant/etudiant.dart';
+//import 'package:edemande/Acteurs/ViceDoyen/vice_doyen.dart';
 import 'package:edemande/Authentification/login.dart';
 import 'package:edemande/Authentification/role_selection.dart';
 import 'package:edemande/Authentification/email_request.dart';
@@ -12,6 +12,14 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'firebase_options.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
+//import other necessary screens
+import 'package:edemande/Acteurs/Agent/consulter_les_demandes.dart';
+import 'package:edemande/Acteurs/Demandeur/consulter_papier.dart';
+import 'package:edemande/Acteurs/Demandeur/consulter_redezvous.dart';
+import 'package:edemande/Acteurs/Demandeur/demande_options.dart';
+import 'package:edemande/Acteurs/Demandeur/demander_papier.dart';
+import 'package:edemande/Acteurs/Demandeur/demander_rendezvous.dart';
+import 'package:edemande/Acteurs/Responsable/consulter_les_rendezvous.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -52,11 +60,11 @@ Future<void> main() async {
 String getHomeRoute(String role) {
   switch (role) {
     case 'etudiant':
-      return '/etudiant';
+      return '/demande_options';
     case 'agent':
-      return '/assistante';
+      return '/cunsulter_les_demandes';
     case 'responsable':
-      return '/vice_doyen';
+      return '/consulter_les_rendezvous';
     default:
       return '/role_selection';
   }
@@ -117,12 +125,26 @@ class _MyAppState extends State<MyApp> {
       ],
       initialRoute: widget.initialRoute,
       routes: {
-        '/vice_doyen': (context) => const ViceDoyen(),
-        '/etudiant': (context) => const Etudiant(),
-        '/chef_service': (context) => const ChefService(),
-        '/assistante': (context) => const Assistante(),
+        //TODO: commet out the old actors and add the new
+        //TODO: don't forget to change them in the other routes like role_selection
+        //'/vice_doyen': (context) => const ViceDoyen(),
+        //'/etudiant': (context) => const Etudiant(),
+        //'/chef_service': (context) => const ChefService(),
+        //'/assistante': (context) => const Assistante(),
         '/role_selection': (context) => const RoleSelection(),
-        '/email_request': (context) => EmailRequest(matricule: widget.matricule!),
+        '/email_request': (context) =>
+            EmailRequest(matricule: widget.matricule!),
+        //routes of demandeur:
+        '/demande_options': (context) => const DemandeOptions(),
+        '/demander_papier': (context) => const DemanderPapier(),
+        '/demander_rendezvous': (context) => const DemanderRendezvous(),
+        '/consulter_papier': (context) => const ConsulterPapier(),
+        '/consulter_rendezvous': (context) => const ConsulterRedezvous(),
+        //routes of Agent
+        '/consulter_les_demandes': (context) => const ConsulterLesDemandes(),
+        //routes of Responsable
+        '/consulter_les_rendezvous': (context) =>
+            const ConsulterLesRendezvous(),
       },
     );
   }

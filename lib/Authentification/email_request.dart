@@ -1,3 +1,7 @@
+import 'package:edemande/CustomWidgets/custom_appbar.dart';
+import 'package:edemande/CustomWidgets/custom_describtion.dart';
+import 'package:edemande/CustomWidgets/custom_title_style.dart';
+import 'package:edemande/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:edemande/Theme/colors/app_colors.dart';
@@ -19,15 +23,15 @@ class _EmailRequestState extends State<EmailRequest> {
   bool isLoading = false;
 
   final List<String> allowedDomains = [
-      'gmail.com',
-  'yahoo.com',
-  'outlook.com',
-  'hotmail.com',
-  'icloud.com',
-  'protonmail.com',
-  'aol.com',
-  'univ-mosta.dz'
-  ]; 
+    'gmail.com',
+    'yahoo.com',
+    'outlook.com',
+    'hotmail.com',
+    'icloud.com',
+    'protonmail.com',
+    'aol.com',
+    'univ-mosta.dz',
+  ];
 
   void showError(String message) {
     ScaffoldMessenger.of(context).hideCurrentSnackBar();
@@ -47,12 +51,12 @@ class _EmailRequestState extends State<EmailRequest> {
     final email = emailController.text.trim();
 
     if (email.isEmpty) {
-      showError("Veuillez entrer votre email");
+      showError(AppLocalizations.of(context)!.enterYourEmail);
       return;
     }
 
     if (!isValidEmail(email)) {
-      showError("Email non valide. Utilisez un domaine autorisé.");
+      showError(AppLocalizations.of(context)!.invalidEmail);
       return;
     }
 
@@ -70,10 +74,9 @@ class _EmailRequestState extends State<EmailRequest> {
       await prefs.setBool('emailSet', true);
 
       // Navigate to the student home page
-      Navigator.pushReplacementNamed(context, '/etudiant');
-
+      Navigator.pushReplacementNamed(context, '/demande_options');
     } catch (e) {
-      showError("Erreur lors de l'enregistrement : $e");
+      showError(AppLocalizations.of(context)!.registrationError);
     }
 
     setState(() => isLoading = false);
@@ -81,39 +84,62 @@ class _EmailRequestState extends State<EmailRequest> {
 
   @override
   Widget build(BuildContext context) {
+    final size = MediaQuery.of(context).size;
+    final bool isDesktop = size.width > 800;
+    final double basePadding = isDesktop
+        ? size.width * 0.10
+        : size.width * 0.12;
+    final double topPadding = isDesktop ? 100 : 40;
+
     return Scaffold(
       backgroundColor: AppColors.backgroundLight,
-      body: Center(
-        child: Padding(
-          padding: const EdgeInsets.all(20.0),
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 400),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  "Entrez votre email pour recevoir les notifications",
-                  style: TextStyle(
-                    fontSize: 18,
-                    color: AppColors.titlesText,
-                  ),
-                  textAlign: TextAlign.center,
-                ),
-                const SizedBox(height: 20),
-                CustomTextField(
-                  hintText: "Ex: votre.email@gmail.com",
-                  controller: emailController,
-                ),
-                const SizedBox(height: 25),
-                isLoading
-                    ? const CircularProgressIndicator()
-                    : CustomButton(
-                        buttonText: "Valider",
-                        onPressed: submitEmail,
+      body: SingleChildScrollView(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            CustomAppBar(userName: AppLocalizations.of(context)!.demandeur),
+            Padding(
+              padding: EdgeInsets.fromLTRB(
+                basePadding,
+                topPadding,
+                basePadding,
+                0,
+              ),
+              child: Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 500),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      CustomTitleStyle(
+                        titleText: AppLocalizations.of(
+                          context,
+                        )!.completeYourAccount,
                       ),
-              ],
+                      SizedBox(height: isDesktop ? 10 : 8),
+                      CustomDescribtion(
+                        describtionText: AppLocalizations.of(
+                          context,
+                        )!.enterEmailToCompleteAccount,
+                      ),
+                      SizedBox(height: isDesktop ? 55 : 30),
+                      CustomTextField(
+                        hintText: AppLocalizations.of(context)!.email,
+                        controller: emailController,
+                      ),
+                      SizedBox(height: isDesktop ? 40 : 30),
+                      isLoading
+                          ? const CircularProgressIndicator()
+                          : CustomButton(
+                              buttonText: AppLocalizations.of(context)!.submit,
+                              onPressed: submitEmail,
+                            ),
+                    ],
+                  ),
+                ),
+              ),
             ),
-          ),
+          ],
         ),
       ),
     );

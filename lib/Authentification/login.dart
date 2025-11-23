@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:edemande/CustomWidgets/custom_button.dart';
+import 'package:edemande/CustomWidgets/custom_describtion.dart';
 import 'package:edemande/CustomWidgets/custom_textfield.dart';
 import 'package:edemande/CustomWidgets/custom_title_style.dart';
 import 'package:edemande/Theme/colors/app_colors.dart';
@@ -30,11 +31,18 @@ class _LoginState extends State<Login> {
     );
   }
 
-  Future<void> handleFailedAttempt(SharedPreferences prefs, String matricule, int attempts) async {
+  Future<void> handleFailedAttempt(
+    SharedPreferences prefs,
+    String matricule,
+    int attempts,
+  ) async {
     attempts++;
     if (attempts >= 5) {
-      await prefs.setInt('last_fail_$matricule', DateTime.now().millisecondsSinceEpoch);
-      showError("Vous avez atteint le nombre maximum d'essais. Réessayez dans 15 minutes.");
+      await prefs.setInt(
+        'last_fail_$matricule',
+        DateTime.now().millisecondsSinceEpoch,
+      );
+      showError(AppLocalizations.of(context)!.maxAttemptsRetry15);
     }
     await prefs.setInt('login_attempts_$matricule', attempts);
   }
@@ -52,7 +60,7 @@ class _LoginState extends State<Login> {
       int diff = DateTime.now().millisecondsSinceEpoch - lastFailTime;
       if (diff < 15 * 60 * 1000) {
         showError(
-          "Vous avez atteint le nombre maximum d'essais. Réessayez dans ${((15 * 60 * 1000 - diff) / 60000).ceil()} minutes."
+          "${AppLocalizations.of(context)!.maxAttemptsRetry} ${((15 * 60 * 1000 - diff) / 60000).ceil()} minutes.",
         );
         return;
       } else {
@@ -63,7 +71,7 @@ class _LoginState extends State<Login> {
     }
 
     if (matricule.isEmpty || password.isEmpty) {
-      showError("Veuillez remplir tous les champs");
+      showError(AppLocalizations.of(context)!.fillAllFields);
       return;
     }
 
@@ -78,7 +86,7 @@ class _LoginState extends State<Login> {
       if (!doc.exists) {
         await handleFailedAttempt(prefs, matricule, attempts);
         setState(() => isLoading = false);
-        showError("Matricule introuvable");
+        showError(AppLocalizations.of(context)!.matriculeNotFound);
         return;
       }
 
@@ -89,14 +97,16 @@ class _LoginState extends State<Login> {
       if (role != selectedRole) {
         await handleFailedAttempt(prefs, matricule, attempts);
         setState(() => isLoading = false);
-        showError("Vous n'êtes pas autorisé en tant que $selectedRole.");
+        showError(
+          "${AppLocalizations.of(context)!.notAuthorized} $selectedRole.",
+        );
         return;
       }
 
       if (storedPassword != password) {
         await handleFailedAttempt(prefs, matricule, attempts);
         setState(() => isLoading = false);
-        showError("Mot de passe incorrect");
+        showError(AppLocalizations.of(context)!.incorrectPassword);
         return;
       }
 
@@ -126,20 +136,29 @@ class _LoginState extends State<Login> {
       switch (role) {
         case "etudiant":
           Navigator.pushNamedAndRemoveUntil(
-              context, "/etudiant", (Route<dynamic> route) => false);
+            context,
+            "/demande_options",
+            (Route<dynamic> route) => false,
+          );
           break;
         case "agent":
           Navigator.pushNamedAndRemoveUntil(
-              context, "/assistante", (Route<dynamic> route) => false);
+            context,
+            "/consulter_les_demandes",
+            (Route<dynamic> route) => false,
+          );
           break;
         case "responsable":
           Navigator.pushNamedAndRemoveUntil(
-              context, "/vice_doyen", (Route<dynamic> route) => false);
+            context,
+            "/consulter_les_rendezvous",
+            (Route<dynamic> route) => false,
+          );
           break;
       }
     } catch (e) {
       setState(() => isLoading = false);
-      showError("Erreur : $e");
+      showError(AppLocalizations.of(context)!.error);
     }
   }
 
@@ -147,7 +166,9 @@ class _LoginState extends State<Login> {
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
     final bool isDesktop = size.width > 800;
-    final double basePadding = isDesktop ? size.width * 0.10 : size.width * 0.12;
+    final double basePadding = isDesktop
+        ? size.width * 0.10
+        : size.width * 0.12;
     final double topPadding = isDesktop ? 10 : 30;
     final double logoSize = isDesktop ? 150 : 120;
     final double fontSizeTitle = isDesktop ? 22 : 20;
@@ -169,15 +190,20 @@ class _LoginState extends State<Login> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-                    CustomTitleStyle(titleText: AppLocalizations.of(context)!.login),
+                    CustomTitleStyle(
+                      titleText: AppLocalizations.of(context)!.login,
+                    ),
                     SizedBox(height: isDesktop ? 10 : 8),
-                    Text(
-                      AppLocalizations.of(context)!.signInToContinue,
-                      style: TextStyle(fontSize: fontSizeText, color: AppColors.titlesText),
+                    CustomDescribtion(
+                      describtionText: AppLocalizations.of(
+                        context,
+                      )!.signInToContinue,
                     ),
                     SizedBox(height: isDesktop ? 45 : 30),
                     CustomTextField(
-                      hintText: "Matricule",
+                      hintText: widget.selectedRole == "etudiant"
+                          ? AppLocalizations.of(context)!.matricule
+                          : AppLocalizations.of(context)!.email,
                       controller: matriculeController,
                     ),
                     const SizedBox(height: 20),
@@ -225,7 +251,11 @@ class _LoginState extends State<Login> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Image.asset("assets/icons/AppIcon.png", width: logoSize, height: logoSize),
+              Image.asset(
+                "assets/icons/AppIcon.png",
+                width: logoSize,
+                height: logoSize,
+              ),
               SizedBox(height: isDesktop ? 10 : 20),
               Text(
                 AppLocalizations.of(context)!.edemande,
@@ -245,8 +275,15 @@ class _LoginState extends State<Login> {
     return Scaffold(
       backgroundColor: AppColors.backgroundLight,
       body: isDesktop
-          ? Row(children: [Expanded(flex: 1, child: loginForm()), Expanded(flex: 1, child: logoSection())])
-          : SingleChildScrollView(child: Column(children: [logoSection(), loginForm()])),
+          ? Row(
+              children: [
+                Expanded(flex: 1, child: loginForm()),
+                Expanded(flex: 1, child: logoSection()),
+              ],
+            )
+          : SingleChildScrollView(
+              child: Column(children: [logoSection(), loginForm()]),
+            ),
     );
   }
 }

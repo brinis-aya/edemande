@@ -24,12 +24,7 @@ class RoleSelection extends StatelessWidget {
     Widget roleButtons() {
       return Container(
         color: AppColors.backgroundLight,
-        padding: EdgeInsets.fromLTRB(
-          basePadding,
-          topPadding,
-          basePadding,
-          0,
-        ),
+        padding: EdgeInsets.fromLTRB(basePadding, topPadding, basePadding, 0),
         child: Center(
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 500),
@@ -48,7 +43,8 @@ class RoleSelection extends StatelessWidget {
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder: (context) => const Login(selectedRole: "etudiant"),
+                          builder: (context) =>
+                              const Login(selectedRole: "etudiant"),
                         ),
                       );
                     },
@@ -61,7 +57,8 @@ class RoleSelection extends StatelessWidget {
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder: (context) => const Login(selectedRole: "agent"),
+                          builder: (context) =>
+                              const Login(selectedRole: "agent"),
                         ),
                       );
                     },
@@ -74,7 +71,8 @@ class RoleSelection extends StatelessWidget {
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder: (context) => const Login(selectedRole: "responsable"),
+                          builder: (context) =>
+                              const Login(selectedRole: "responsable"),
                         ),
                       );
                     },

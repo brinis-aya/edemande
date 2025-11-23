@@ -55,6 +55,158 @@
   "chooseYourRole": "Choose your role",
   "@chooseYourRole": {
     "description": ""
-  }
+  },
+
+
+
+ "error": "Error",
+  "@error": {
+    "description": ""
+  },
+  "incorrectPassword": "Incorrect password",
+  "@incorrectPassword": {
+    "description": ""
+  },
+  "notAuthorized": "You are not authorized as",
+  "@notAuthorized": {
+    "description": ""
+  },
+  "matriculeNotFound": "Matricule not found",
+  "@matriculeNotFound": {
+    "description": ""
+  },
+  "fillAllFields": "Please fill all fields",
+  "@fillAllFields": {
+    "description": ""
+  },
+  "maxAttemptsRetry": "You have reached the maximum number of attempts. Try again in",
+  "@maxAttemptsRetry": {
+    "description": ""
+  },
+  "maxAttemptsRetry15": "You have reached the maximum number of attempts. Try again in 15 minutes.",
+  "@maxAttemptsRetry15": {
+    "description": ""
+  },
+  "matricule": "Student ID",
+  "@matricule": {
+    "description": ""
+  },
+
+
+
+
+  "enterEmailToCompleteAccount": "Enter your email to complete your account",
+"@enterEmailToCompleteAccount": {
+  "description": "Prompt asking the user to enter their email to complete account"
+},
+"registrationError": "Error during registration",
+"@registrationError": {
+  "description": "Message shown when registration fails"
+},
+"invalidEmail": "Invalid email. Use an authorized domain.",
+"@invalidEmail": {
+  "description": "Message shown when the email format or domain is incorrect"
+},
+"enterYourEmail": "Please enter your email",
+"@enterYourEmail": {
+  "description": "Prompt asking the user to input their email"
+},
+"completeYourAccount": "Complete your account",
+"@completeYourAccount": {
+  "description": ""
+},
+"submit": "Submit",
+"@submit": {
+  "description": "Button text for submitting a form or request"
+},
+"logout": "Logout",
+"@logout": {
+  "description": "Button or menu item text to log out of the account"
+},
+
+
+
+
+
+"newRequest": "New Request",
+"@newRequest": {
+  "description": ""
+},
+"documentRequest": "Document Request",
+"@documentRequest": {
+  "description": ""
+},
+"appointmentRequest": "Appointment Request",
+"@appointmentRequest": {
+  "description": ""
+},
+"viewRequests": "View Requests",
+"@viewRequests": {
+  "description": ""
+},
+"viewDocumentRequest": "View Document Request",
+"@viewDocumentRequest": {
+  "description": ""
+},
+"viewAppointmentRequest": "View Appointment Request",
+"@viewAppointmentRequest": {
+  "description": ""
+},
+"chooseDocumentOrOppointment": "You can choose to request a document or schedule an appointment with the vice dean",
+"@chooseDocumentOrOppointment": {
+  "description": ""
+},
+
+
+
+
+  "otherDocument": "Other document",
+  "@otherDocument": {
+    "description": ""
+  },
+  "selectDocumentType": "Select the type of document",
+  "@selectDocumentType": {
+    "description": ""
+  },
+  "chooseRequestedDocument": "Choose the document you want to request",
+  "@chooseRequestedDocument": {
+    "description": ""
+  },
+  "priorityEveryMonths": "You can benefit from one priority request every 3 months.",
+  "@priorityEveryMonths": {
+    "description": ""
+  },
+  "studentCard": "Student card",
+  "@studentCard": {
+    "description": ""
+  },
+  "enrollmentCertificate": "Enrollment certificate",
+  "@enrollmentCertificate": {
+    "description": ""
+  },
+  "goodConductCertificate": "Certificate of good conduct",
+  "@goodConductCertificate": {
+    "description": ""
+  },
+  "other": "Other",
+  "@other": {
+    "description": ""
+  },
+  "prioritize": "Prioritize",
+"@prioritize": {
+  "description": ""
+},
+
+
+"selectAppointmentDate": "Select an appointment date",
+"@selectAppointmentDate": {},
+
+"chooseAppointmentDate": "Choose a date for your appointment",
+"@chooseAppointmentDate": {}
+
+
+
+
+
 
 }

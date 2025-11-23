@@ -32,7 +32,8 @@ class CustomButton extends StatelessWidget {
           shadowColor: WidgetStateProperty.all(AppColors.lightShadow),
           overlayColor: WidgetStateProperty.all(
             (buttonColor ?? AppColors.button).computeLuminance() > 0.5
-                ? AppColors.darkShadow
+                ? AppColors
+                      .lightShadow //darkshadow is so dark
                 : AppColors.lightShadow,
           ),
 

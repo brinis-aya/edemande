@@ -54,5 +54,157 @@
   "chooseYourRole": "Choisissez votre rôle",
   "@chooseYourRole": {
     "description": ""
-  }
+  },
+
+   "error": "Erreur",
+  "@error": {
+    "description": ""
+  },
+  "incorrectPassword": "Mot de passe incorrect",
+  "@incorrectPassword": {
+    "description": ""
+  },
+  "notAuthorized": "Vous n'êtes pas autorisé en tant que",
+  "@notAuthorized": {
+    "description": ""
+  },
+  "matriculeNotFound": "Matricule introuvable",
+  "@matriculeNotFound": {
+    "description": ""
+  },
+  "fillAllFields": "Veuillez remplir tous les champs",
+  "@fillAllFields": {
+    "description": ""
+  },
+  "maxAttemptsRetry": "Vous avez atteint le nombre maximum d'essais. Réessayez dans",
+  "@maxAttemptsRetry": {
+    "description": ""
+  },
+  "maxAttemptsRetry15": "Vous avez atteint le nombre maximum d'essais. Réessayez dans 15 minutes.",
+  "@maxAttemptsRetry15": {
+    "description": ""
+  },
+  
+  "matricule": "Matricule",
+  "@matricule": {
+    "description": ""
+  },
+
+
+
+
+  "enterEmailToCompleteAccount": "Entrez votre email pour compléter votre compte",
+"@enterEmailToCompleteAccount": {
+  "description": "Invite demandant à l'utilisateur de saisir son email pour compléter le compte"
+},
+"registrationError": "Erreur lors de l'enregistrement",
+"@registrationError": {
+  "description": "Message affiché lorsque l'enregistrement échoue"
+},
+"invalidEmail": "Email non valide. Utilisez un domaine autorisé.",
+"@invalidEmail": {
+  "description": "Message affiché lorsque le format ou le domaine de l'email est incorrect"
+},
+"enterYourEmail": "Veuillez entrer votre email",
+"@enterYourEmail": {
+  "description": "Invite demandant à l'utilisateur de saisir son email"
+},
+"completeYourAccount": "Complétez votre compte",
+"@completeYourAccount": {
+  "description": ""
+},
+"submit": "Soumettre",
+"@submit": {
+  "description": "Texte du bouton pour soumettre un formulaire ou une demande"
+},
+"logout": "Déconnexion",
+"@logout": {
+  "description": "Texte du bouton ou du menu pour se déconnecter du compte"
+},
+
+
+
+
+
+"newRequest": "Nouvelle demande",
+"@newRequest": {
+  "description": ""
+},
+"documentRequest": "Demande de document",
+"@documentRequest": {
+  "description": ""
+},
+"appointmentRequest": "Demande de rendez-vous",
+"@appointmentRequest": {
+  "description": ""
+},
+"viewRequests": "Consulter demande",
+"@viewRequests": {
+  "description": ""
+},
+"viewDocumentRequest": "Consulter demande de document",
+"@viewDocumentRequest": {
+  "description": ""
+},
+"viewAppointmentRequest": "Consulter demande de rendez-vous",
+"@viewAppointmentRequest": {
+  "description": ""
+},
+"chooseDocumentOrOppointment": "Vous pouvez choisir de demander un document ou de demander un rendez-vous avec le vice-doyen",
+"@chooseDocumentOrOppointment": {
+  "description": ""
+},
+
+
+
+
+  "otherDocument": "Autre document",
+  "@otherDocument": {
+    "description": ""
+  },
+  "selectDocumentType": "Sélectionnez le type de document",
+  "@selectDocumentType": {
+    "description": ""
+  },
+  "chooseRequestedDocument": "Choisissez le document que vous souhaitez demander",
+  "@chooseRequestedDocument": {
+    "description": ""
+  },
+  "priorityEveryMonths": "Vous pouvez bénéficier d’une demande prioritaire tous les 3 mois.",
+  "@priorityEveryMonths": {
+    "description": ""
+  },
+  "studentCard": "Carte étudiant",
+  "@studentCard": {
+    "description": ""
+  },
+  "enrollmentCertificate": "Attestation d’inscription",
+  "@enrollmentCertificate": {
+    "description": ""
+  },
+  "goodConductCertificate": "Certificat de bonne conduite",
+  "@goodConductCertificate": {
+    "description": ""
+  },
+  "other": "Autre",
+  "@other": {
+    "description": ""
+  },
+  "prioritize": "Prioriser",
+"@prioritize": {
+  "description": ""
+},
+
+
+
+"selectAppointmentDate": "Sélectionnez une date de rendez-vous",
+"@selectAppointmentDate": {},
+
+"chooseAppointmentDate": "Choisissez une date pour votre rendez-vous",
+"@chooseAppointmentDate": {}
+
+
+
+
+
 }

@@ -175,6 +175,204 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Choose your role'**
   String get chooseYourRole;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'Error'**
+  String get error;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'Incorrect password'**
+  String get incorrectPassword;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'You are not authorized as'**
+  String get notAuthorized;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'Matricule not found'**
+  String get matriculeNotFound;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'Please fill all fields'**
+  String get fillAllFields;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'You have reached the maximum number of attempts. Try again in'**
+  String get maxAttemptsRetry;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'You have reached the maximum number of attempts. Try again in 15 minutes.'**
+  String get maxAttemptsRetry15;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'Student ID'**
+  String get matricule;
+
+  /// Prompt asking the user to enter their email to complete account
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your email to complete your account'**
+  String get enterEmailToCompleteAccount;
+
+  /// Message shown when registration fails
+  ///
+  /// In en, this message translates to:
+  /// **'Error during registration'**
+  String get registrationError;
+
+  /// Message shown when the email format or domain is incorrect
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid email. Use an authorized domain.'**
+  String get invalidEmail;
+
+  /// Prompt asking the user to input their email
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your email'**
+  String get enterYourEmail;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'Complete your account'**
+  String get completeYourAccount;
+
+  /// Button text for submitting a form or request
+  ///
+  /// In en, this message translates to:
+  /// **'Submit'**
+  String get submit;
+
+  /// Button or menu item text to log out of the account
+  ///
+  /// In en, this message translates to:
+  /// **'Logout'**
+  String get logout;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'New Request'**
+  String get newRequest;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'Document Request'**
+  String get documentRequest;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'Appointment Request'**
+  String get appointmentRequest;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'View Requests'**
+  String get viewRequests;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'View Document Request'**
+  String get viewDocumentRequest;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'View Appointment Request'**
+  String get viewAppointmentRequest;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'You can choose to request a document or schedule an appointment with the vice dean'**
+  String get chooseDocumentOrOppointment;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'Other document'**
+  String get otherDocument;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'Select the type of document'**
+  String get selectDocumentType;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the document you want to request'**
+  String get chooseRequestedDocument;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'You can benefit from one priority request every 3 months.'**
+  String get priorityEveryMonths;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'Student card'**
+  String get studentCard;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'Enrollment certificate'**
+  String get enrollmentCertificate;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'Certificate of good conduct'**
+  String get goodConductCertificate;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get other;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'Prioritize'**
+  String get prioritize;
+
+  /// No description provided for @selectAppointmentDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Select an appointment date'**
+  String get selectAppointmentDate;
+
+  /// No description provided for @chooseAppointmentDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a date for your appointment'**
+  String get chooseAppointmentDate;
 }
 
 class _AppLocalizationsDelegate
