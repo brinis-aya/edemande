@@ -65,17 +65,21 @@ class _EmailRequestState extends State<EmailRequest> {
     try {
       // Save email to Firestore
       await FirebaseFirestore.instance
-          .collection('users')
+          .collection('demandeurs')
           .doc(widget.matricule)
           .update({'mail': email});
 
       // Optionally save locally that the email is set
       SharedPreferences prefs = await SharedPreferences.getInstance();
+
       await prefs.setBool('emailSet', true);
+      if (!mounted) return;
 
       // Navigate to the student home page
       Navigator.pushReplacementNamed(context, '/demande_options');
     } catch (e) {
+      if (!mounted) return;
+      if (!mounted) return;
       showError(AppLocalizations.of(context)!.registrationError);
     }
 

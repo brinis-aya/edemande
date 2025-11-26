@@ -6,6 +6,7 @@ import 'package:edemande/CustomWidgets/custom_title_style.dart';
 import 'package:edemande/Theme/colors/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:edemande/l10n/app_localizations.dart';
+import 'package:edemande/utils/role_utils.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'email_request.dart'; // new email request screen
 
@@ -23,6 +24,8 @@ class _LoginState extends State<Login> {
   final TextEditingController passwordController = TextEditingController();
 
   bool isLoading = false;
+  String get normalizedRole => normalizeRole(widget.selectedRole)!;
+  bool get isDemandeur => normalizedRole == roleDemandeur;
 
   void showError(String message) {
     ScaffoldMessenger.of(context).hideCurrentSnackBar();
@@ -42,6 +45,7 @@ class _LoginState extends State<Login> {
         'last_fail_$matricule',
         DateTime.now().millisecondsSinceEpoch,
       );
+      if (!mounted) return;
       showError(AppLocalizations.of(context)!.maxAttemptsRetry15);
     }
     await prefs.setInt('login_attempts_$matricule', attempts);
@@ -50,7 +54,18 @@ class _LoginState extends State<Login> {
   Future<void> loginUser() async {
     final matricule = matriculeController.text.trim();
     final password = passwordController.text.trim();
-    final selectedRole = widget.selectedRole;
+    final selectedRole = normalizedRole;
+    final collectionName = collectionForRole(selectedRole);
+
+    if (matricule.isEmpty || password.isEmpty) {
+      showError(AppLocalizations.of(context)!.fillAllFields);
+      return;
+    }
+
+    if (collectionName == null) {
+      showError(AppLocalizations.of(context)!.error);
+      return;
+    }
 
     SharedPreferences prefs = await SharedPreferences.getInstance();
     int attempts = prefs.getInt('login_attempts_$matricule') ?? 0;
@@ -59,6 +74,7 @@ class _LoginState extends State<Login> {
     if (lastFailTime != null) {
       int diff = DateTime.now().millisecondsSinceEpoch - lastFailTime;
       if (diff < 15 * 60 * 1000) {
+        if (!mounted) return;
         showError(
           "${AppLocalizations.of(context)!.maxAttemptsRetry} ${((15 * 60 * 1000 - diff) / 60000).ceil()} minutes.",
         );
@@ -70,33 +86,30 @@ class _LoginState extends State<Login> {
       }
     }
 
-    if (matricule.isEmpty || password.isEmpty) {
-      showError(AppLocalizations.of(context)!.fillAllFields);
-      return;
-    }
-
     setState(() => isLoading = true);
 
     try {
       final doc = await FirebaseFirestore.instance
-          .collection("users")
+          .collection(collectionName)
           .doc(matricule)
           .get();
 
       if (!doc.exists) {
         await handleFailedAttempt(prefs, matricule, attempts);
         setState(() => isLoading = false);
+        if (!mounted) return;
         showError(AppLocalizations.of(context)!.matriculeNotFound);
         return;
       }
 
       final data = doc.data()!;
-      final role = data["role"];
-      final storedPassword = data["password"].toString();
+      final storedPassword = data["password"]?.toString() ?? "";
+      final storedRole = normalizeRole(data["role"] as String?) ?? selectedRole;
 
-      if (role != selectedRole) {
+      if (storedRole != selectedRole) {
         await handleFailedAttempt(prefs, matricule, attempts);
         setState(() => isLoading = false);
+        if (!mounted) return;
         showError(
           "${AppLocalizations.of(context)!.notAuthorized} $selectedRole.",
         );
@@ -106,22 +119,24 @@ class _LoginState extends State<Login> {
       if (storedPassword != password) {
         await handleFailedAttempt(prefs, matricule, attempts);
         setState(() => isLoading = false);
+        if (!mounted) return;
         showError(AppLocalizations.of(context)!.incorrectPassword);
         return;
       }
 
-      // Login success → reset attempts
+      // Login success - reset attempts
       await prefs.setInt('login_attempts_$matricule', 0);
       await prefs.setString('loggedInUser', matricule);
-      await prefs.setString('role', role);
+      await prefs.setString('role', selectedRole);
 
       setState(() => isLoading = false);
 
-      // 🔹 STUDENT EMAIL CHECK
-      if (role == "etudiant") {
-        final email = data["mail"] ?? "";
+      // DEMANDEUR EMAIL CHECK
+      if (isDemandeur) {
+        final email = data["mail"]?.toString() ?? "";
         if (email.isEmpty) {
           // Navigate to email request page first
+          if (!mounted) return;
           Navigator.pushReplacement(
             context,
             MaterialPageRoute(
@@ -133,31 +148,21 @@ class _LoginState extends State<Login> {
       }
 
       // Navigate to main page
-      switch (role) {
-        case "etudiant":
-          Navigator.pushNamedAndRemoveUntil(
-            context,
-            "/demande_options",
-            (Route<dynamic> route) => false,
-          );
-          break;
-        case "agent":
-          Navigator.pushNamedAndRemoveUntil(
-            context,
-            "/consulter_les_demandes",
-            (Route<dynamic> route) => false,
-          );
-          break;
-        case "responsable":
-          Navigator.pushNamedAndRemoveUntil(
-            context,
-            "/consulter_les_rendezvous",
-            (Route<dynamic> route) => false,
-          );
-          break;
+      final homeRoute = homeRouteForRole(selectedRole);
+      if (homeRoute == null) {
+        if (!mounted) return;
+        showError(AppLocalizations.of(context)!.error);
+        return;
       }
+      if (!mounted) return;
+      Navigator.pushNamedAndRemoveUntil(
+        context,
+        homeRoute,
+        (Route<dynamic> route) => false,
+      );
     } catch (e) {
       setState(() => isLoading = false);
+      if (!mounted) return;
       showError(AppLocalizations.of(context)!.error);
     }
   }
@@ -201,7 +206,7 @@ class _LoginState extends State<Login> {
                     ),
                     SizedBox(height: isDesktop ? 45 : 30),
                     CustomTextField(
-                      hintText: widget.selectedRole == "etudiant"
+                      hintText: isDemandeur
                           ? AppLocalizations.of(context)!.matricule
                           : AppLocalizations.of(context)!.email,
                       controller: matriculeController,

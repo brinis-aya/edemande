@@ -108,7 +108,7 @@ class _DemanderRendezvousState extends State<DemanderRendezvous> {
                         onChanged: (newValue) {
                           setState(() {
                             _selectedDate = newValue;
-                            print(
+                            debugPrint(
                               "Selected date: $_selectedDate",
                             ); //HERE YOU CAN MANIPULATED THE SELECTED VALUE
                           });

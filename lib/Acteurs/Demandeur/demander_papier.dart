@@ -118,7 +118,7 @@ class _DemanderPapierState extends State<DemanderPapier> {
                         onChanged: (newValue) {
                           setState(() {
                             _selectedDocument = newValue;
-                            print(
+                            debugPrint(
                               "Selected document: $_selectedDocument",
                             ); //HERE YOU CAN MANIPULATED THE SELECTED VALUE
                           });

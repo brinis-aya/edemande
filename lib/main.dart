@@ -2,7 +2,7 @@
 //import 'package:edemande/Acteurs/ChefService/chef_service.dart';
 //import 'package:edemande/Acteurs/Etudiant/etudiant.dart';
 //import 'package:edemande/Acteurs/ViceDoyen/vice_doyen.dart';
-import 'package:edemande/Authentification/login.dart';
+//import 'package:edemande/Authentification/login.dart';
 import 'package:edemande/Authentification/role_selection.dart';
 import 'package:edemande/Authentification/email_request.dart';
 import 'package:flutter/material.dart';
@@ -24,9 +24,7 @@ import 'package:edemande/Acteurs/Responsable/consulter_les_rendezvous.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  await Firebase.initializeApp(
-    options: DefaultFirebaseOptions.currentPlatform,
-  );
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 
   SharedPreferences prefs = await SharedPreferences.getInstance();
   String? savedMatricule = prefs.getString('loggedInUser');
@@ -35,10 +33,10 @@ Future<void> main() async {
   String initialRoute = '/role_selection';
 
   if (savedMatricule != null && savedRole != null) {
-    if (savedRole == 'etudiant') {
-      // Check if email is set
+    if (savedRole == 'demandeur') {
+      // Check if email is set for demandeur in its own collection
       final doc = await FirebaseFirestore.instance
-          .collection("users")
+          .collection("demandeurs")
           .doc(savedMatricule)
           .get();
       final data = doc.data();
@@ -59,7 +57,7 @@ Future<void> main() async {
 
 String getHomeRoute(String role) {
   switch (role) {
-    case 'etudiant':
+    case 'demandeur':
       return '/demande_options';
     case 'agent':
       return '/cunsulter_les_demandes';
@@ -125,8 +123,6 @@ class _MyAppState extends State<MyApp> {
       ],
       initialRoute: widget.initialRoute,
       routes: {
-        //TODO: commet out the old actors and add the new
-        //TODO: don't forget to change them in the other routes like role_selection
         //'/vice_doyen': (context) => const ViceDoyen(),
         //'/etudiant': (context) => const Etudiant(),
         //'/chef_service': (context) => const ChefService(),
