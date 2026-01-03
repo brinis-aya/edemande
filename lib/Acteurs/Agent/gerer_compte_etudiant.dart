@@ -183,6 +183,7 @@ class _GererCompteEtudiantState extends State<GererCompteEtudiant> {
       await _addStudentsBatch(ids);
     } catch (e) {
       debugPrint('Add batch error: $e');
+      if (!mounted) return;
       _snack(AppLocalizations.of(context)!.excelReadError);
     } finally {
       if (mounted) setState(() => _busyAddBatch = false);
@@ -205,6 +206,7 @@ class _GererCompteEtudiantState extends State<GererCompteEtudiant> {
       await _removeStudentsBatch(ids);
     } catch (e) {
       debugPrint('Remove batch error: $e');
+      if (!mounted) return;
       _snack(AppLocalizations.of(context)!.excelReadError);
     } finally {
       if (mounted) setState(() => _busyRemoveBatch = false);
@@ -224,6 +226,7 @@ class _GererCompteEtudiantState extends State<GererCompteEtudiant> {
       singleAddController.clear();
     } catch (e) {
       debugPrint('Add single error: $e');
+      if (!mounted) return;
       _snack('Erreur lors de l’ajout.');
     } finally {
       if (mounted) setState(() => _busyAddSingle = false);
@@ -243,6 +246,7 @@ class _GererCompteEtudiantState extends State<GererCompteEtudiant> {
       singleRemoveController.clear();
     } catch (e) {
       debugPrint('Remove single error: $e');
+      if (!mounted) return;
       _snack('Erreur lors de la suppression.');
     } finally {
       if (mounted) setState(() => _busyRemoveSingle = false);
@@ -261,6 +265,7 @@ class _GererCompteEtudiantState extends State<GererCompteEtudiant> {
       await _searchStudent(m);
     } catch (e) {
       debugPrint('Search error: $e');
+      if (!mounted) return;
       _snack('Erreur lors de la recherche.');
     } finally {
       if (mounted) setState(() => _busySearch = false);

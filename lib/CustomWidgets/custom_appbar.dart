@@ -16,6 +16,7 @@ class CustomAppBar extends StatelessWidget {
   Future<void> logout(BuildContext context) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     await prefs.clear();
+    if (!context.mounted) return;
 
     Navigator.pushNamedAndRemoveUntil(
       context,

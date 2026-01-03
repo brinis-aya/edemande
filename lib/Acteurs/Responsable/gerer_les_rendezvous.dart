@@ -298,7 +298,7 @@ class _GererLesRendezvousState extends State<GererLesRendezvous> {
                             onPressed: () async {
                               try {
                                 await _soumettreDisponibilites(localizedValues);
-                                if (!mounted) return;
+                                if (!context.mounted) return;
                                 ScaffoldMessenger.of(context).showSnackBar(
                                   SnackBar(
                                     content: Text(
@@ -307,7 +307,7 @@ class _GererLesRendezvousState extends State<GererLesRendezvous> {
                                   ),
                                 );
                               } catch (e) {
-                                if (!mounted) return;
+                                if (!context.mounted) return;
                                 ScaffoldMessenger.of(context).showSnackBar(
                                   SnackBar(content: Text(e.toString())),
                                 );

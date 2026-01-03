@@ -43,6 +43,7 @@ class CustomTextField extends StatelessWidget {
         }
       }
     } catch (e) {
+      if (!context.mounted) return;
       ScaffoldMessenger.of(
         context,
       ).showSnackBar(SnackBar(content: Text('Error picking file')));

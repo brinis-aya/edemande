@@ -96,7 +96,7 @@ class _DemanderRendezvousState extends State<DemanderRendezvous> {
         });
       });
 
-      if (!mounted) return;
+      if (!context.mounted) return;
 
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(AppLocalizations.of(context)!.submit)),
@@ -106,7 +106,7 @@ class _DemanderRendezvousState extends State<DemanderRendezvous> {
         _selectedDate = null;
       });
     } catch (e) {
-      if (!mounted) return;
+      if (!context.mounted) return;
       ScaffoldMessenger.of(
         context,
       ).showSnackBar(SnackBar(content: Text("Erreur: $e")));
