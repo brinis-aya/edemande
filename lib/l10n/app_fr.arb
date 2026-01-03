@@ -182,7 +182,7 @@
   "@enrollmentCertificate": {
     "description": ""
   },
-  "goodConductCertificate": "Certificat de bonne conduite",
+  "goodConductCertificate": "Attestation de bonne conduite",
   "@goodConductCertificate": {
     "description": ""
   },
@@ -201,10 +201,232 @@
 "@selectAppointmentDate": {},
 
 "chooseAppointmentDate": "Choisissez une date pour votre rendez-vous",
-"@chooseAppointmentDate": {}
+"@chooseAppointmentDate": {},
 
 
 
 
+  "saturday": "Samedi",
+  "@saturday": { "description": "" },
+
+  "sunday": "Dimanche",
+  "@sunday": { "description": "" },
+
+  "monday": "Lundi",
+  "@monday": { "description": "" },
+
+  "tuesday": "Mardi",
+  "@tuesday": { "description": "" },
+
+  "wednesday": "Mercredi",
+  "@wednesday": { "description": "" },
+
+  "thursday": "Jeudi",
+  "@thursday": { "description": "" },
+
+    "am": "Avant-midi",
+  "@am": {
+    "description": ""
+  },
+
+  "pm": "Après-midi",
+  "@pm": {
+    "description": ""
+  },
+
+  "requestManagement": "Gestion des demandes",
+  "@requestManagement": { "description": "" },
+
+  "updateRequestStatus": "Mise à jour les demandes",
+  "@updateRequestStatus": { "description": "" },
+
+  "createRequestsOnSite": "Créer une demande sur place",
+  "@createRequestsOnSite": { "description": "" },
+
+  "viewRequestsOnSite": "Mise à jour les demandes sur place",
+  "@viewRequestsOnSite": { "description": "" },
+
+  "viewRequestsFinalizedThisMonth": "Consulter les demandes finalisées ce mois",
+  "@viewRequestsFinalizedThisMonth": { "description": "" },
+
+  "studentManagement": "Gestion des étudiants",
+  "@studentManagement": { "description": "" },
+
+  "manageStudentAccounts": "Gérer les comptes étudiants",
+  "@manageStudentAccounts": { "description": "" },
+
+  "appointmentManagement": "Gestion des rendez-vous",
+  "@appointmentManagement": { "description": "" },
+
+  "manageAppointmentSessions": "Gérer les séances de rendez-vous",
+  "@manageAppointmentSessions": { "description": "" },
+
+  "titleManageAppointmentSessions": "Gérer les séances de rendez-vous",
+  "@titleManageAppointmentSessions": { "description": "" },
+
+  "descSelectAvailableSlots": "Choisissez les créneaux libres pour chaque jour",
+  "@descSelectAvailableSlots": { "description": "" },
+
+  "send": "Envoyer",
+  "@send": { "description": "" },
+
+
+
+  "changeRequestStatesAndSendDocuments": "Ici vous pouvez changer les états des demandes et envoyer les documents prêts par mail",
+  "@changeRequestStatesAndSendDocuments": { "description": "" },
+
+  "requester": "Demandeur",
+  "@requester": { "description": "" },
+
+  "requestType": "Type de demande",
+  "@requestType": { "description": "" },
+
+  "requestDateTime": "Date et temps de demande",
+  "@requestDateTime": { "description": "" },
+
+  "priority": "Priorité",
+  "@priority": { "description": "" },
+
+  "estimatedDuration": "Durée estimée",
+  "@estimatedDuration": { "description": "" },
+
+  "requestStatus": "État de la demande",
+  "@requestStatus": { "description": "" },
+
+  "sendDocument": "Envoyer le document",
+  "@sendDocument": { "description": "" },
+
+
+
+  "etat_recue": "reçue",
+  "@etat_recue": {
+    "description": ""
+  },
+  "etat_en_cours": "En cours de traitement",
+  "@etat_en_cours": {
+    "description": ""
+  },
+  "etat_rejetee": "Rejetée",
+  "@etat_rejetee": {
+    "description": ""
+  },
+  "etat_terminee": "Terminée",
+  "@etat_terminee": {
+    "description": ""
+  },
+  "etat_envoyee": "envoyée",
+  "@etat_envoyee": {
+    "description": ""
+  },
+  "priorite_oui": "oui",
+  "@priorite_oui": {
+    "description": ""
+  },
+  "priorite_non": "non",
+  "@priorite_non": {
+    "description": "" 
+  },
+
+  "search": "Rechercher",
+  "@search": {
+    "description": ""
+  },
+
+
+  "updateOnSiteRequests": "Mise à jour des demandes sur place",
+  "@updateOnSiteRequests": {},
+
+  "updateOrSendRequestsDescription": "Ici, vous pouvez modifier l’état des demandes ou envoyer les demandes finalisées.",
+  "@updateOrSendRequestsDescription": {},
+
+   "manageStudentAccountsTitle": "Gérer les comptes étudiants",
+  "@manageStudentAccountsTitle": {},
+
+  "addStudentsBatch": "Ajouter un ensemble d’étudiants :",
+  "@addStudentsBatch": {},
+
+  "uploadFile": "Importer un fichier Excel",
+  "@uploadFile": {},
+
+  "submit": "Soumettre",
+  "@submit": {},
+
+  "pickExcelFirst": "Veuillez d’abord sélectionner un fichier Excel",
+  "@pickExcelFirst": {},
+
+  "noValidIdsFound": "Aucun matricule valide trouvé",
+  "@noValidIdsFound": {},
+
+  "studentsFound": "Étudiants trouvés : {count}",
+  "@studentsFound": {},
+
+  "excelReadError": "Erreur lors de la lecture du fichier Excel",
+  "@excelReadError": {},
+
+  "addSingleStudent": "Ajouter un étudiant :",
+  "@addSingleStudent": {},
+
+  "enterStudentId": "Saisir le matricule d’étudiant",
+  "@enterStudentId": {},
+
+  "removeStudentsBatch": "Supprimer un ensemble d’étudiants :",
+  "@removeStudentsBatch": {},
+
+  "studentsReadyToRemove": "Étudiants prêts à être supprimés : {count}",
+  "@studentsReadyToRemove": {},
+
+  "removeSingleStudent": "Supprimer un étudiant :",
+  "@removeSingleStudent": {},
+
+  "searchStudent": "Rechercher un étudiant :",
+  "@searchStudent": {},
+
+  "sendPreparedRequest": "Envoyer une demande prête",
+  "@sendPreparedRequest": { "description": "" },
+
+  "uploadDocumentInstruction": "Vous devez télécharger le document ici",
+  "@uploadDocumentInstruction": { "description": "" },
+
+  "uploadDocumentHint": "Télécharger le document",
+  "@uploadDocumentHint": { "description": "" },
+
+  "submit": "Soumettre",
+  "@submit": { "description": "" },
+
+  "pickFileFirst": "Veuillez sélectionner un fichier pdf d'abord",
+  "@pickFileFirst": { "description": "" },
+
+   "createOnSiteRequestTitle": "Créer une demande sur place",
+  "@createOnSiteRequestTitle": { "description": "" },
+
+  "createUrgentRequestDescription": "Vous pouvez ici créer une demande urgente pour un étudiant",
+  "@createUrgentRequestDescription": { "description": "" },
+
+   "viewFinalizedRequestsThisMonthTitle": "Consulter les demandes traitées ce mois",
+  "@viewFinalizedRequestsThisMonthTitle": { "description": "" },
+
+  "viewFinalizedRequestsDescription": "Ici vous pouvez voir les demandes que vous avez finalisées ce mois",
+  "@viewFinalizedRequestsDescription": { "description": "" },
+
+"manageTimeEstimation": "Gérer l’estimation de temps",
+  "@manageTimeEstimation": { "description": "" },
+
+    "hours": "Heures",
+  "@hours": { "description": "" },
+
+    "viewAllDocumentRequestsDescription": "Ici, vous pouvez consulter toutes les demandes de documents que vous avez effectuées",
+  "@viewAllDocumentRequestsDescription": { "description": "" },
+
+    "day": "Jour",
+  "@day": { "description": "" },
+
+  "timePeriod": "Période",
+  "@timePeriod": { "description": "" },
+
+  "date": "Date",
+  "@date": { "description": "" },
+
+  "viewAllAppointmentsDescription": "Ici, vous pouvez consulter tous les rendez-vous que vous avez demandés auparavant",
+  "@viewAllAppointmentsDescription": { "description": "" }
 
 }

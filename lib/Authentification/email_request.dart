@@ -65,7 +65,7 @@ class _EmailRequestState extends State<EmailRequest> {
     try {
       // Save email to Firestore
       await FirebaseFirestore.instance
-          .collection('demandeurs')
+          .collection('demandeur')
           .doc(widget.matricule)
           .update({'mail': email});
 

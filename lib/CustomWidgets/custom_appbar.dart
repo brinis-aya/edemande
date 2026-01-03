@@ -27,12 +27,12 @@ class CustomAppBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
-    final bool isDesktop = size.width > 800;
+    final bool isDesktop = size.width > 1250;
 
     final double horizontalPadding = isDesktop ? 30 : 16;
     final double barHeight = isDesktop ? 60 : 50;
     final double logoSize = isDesktop ? 38 : 30;
-    final double fontSizeTitle = isDesktop ? 18 : 14;
+    final double fontSizeTitle = isDesktop ? 16 : 14;
     final double fontSizeUser = isDesktop ? 16 : 12;
 
     return Container(
@@ -216,6 +216,7 @@ class CustomAppBar extends StatelessWidget {
               height: 30,
               child: Text(
                 category.toUpperCase(),
+
                 style: TextStyle(
                   fontWeight: FontWeight.w700,
                   color: AppColors.logoText,
@@ -234,6 +235,7 @@ class CustomAppBar extends StatelessWidget {
                   padding: const EdgeInsets.only(left: 10.0),
                   child: Text(
                     item['label']!,
+
                     style: const TextStyle(color: AppColors.logoText),
                   ),
                 ),

@@ -8,7 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:edemande/l10n/app_localizations.dart';
 import 'package:edemande/utils/role_utils.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'email_request.dart'; // new email request screen
+import 'email_request.dart';
 
 class Login extends StatefulWidget {
   final String selectedRole;
@@ -24,7 +24,9 @@ class _LoginState extends State<Login> {
   final TextEditingController passwordController = TextEditingController();
 
   bool isLoading = false;
-  String get normalizedRole => normalizeRole(widget.selectedRole)!;
+
+  String get normalizedRole =>
+      normalizeRole(widget.selectedRole) ?? widget.selectedRole;
   bool get isDemandeur => normalizedRole == roleDemandeur;
 
   void showError(String message) {
@@ -67,10 +69,11 @@ class _LoginState extends State<Login> {
       return;
     }
 
-    SharedPreferences prefs = await SharedPreferences.getInstance();
+    final prefs = await SharedPreferences.getInstance();
     int attempts = prefs.getInt('login_attempts_$matricule') ?? 0;
     int? lastFailTime = prefs.getInt('last_fail_$matricule');
 
+    // Blocage 15 minutes après 5 essais
     if (lastFailTime != null) {
       int diff = DateTime.now().millisecondsSinceEpoch - lastFailTime;
       if (diff < 15 * 60 * 1000) {
@@ -102,9 +105,13 @@ class _LoginState extends State<Login> {
         return;
       }
 
-      final data = doc.data()!;
+      final data = doc.data() ?? {};
+
       final storedPassword = data["password"]?.toString() ?? "";
-      final storedRole = normalizeRole(data["role"] as String?) ?? selectedRole;
+
+      // ✅ SAFE: pas de cast "as String?" qui peut casser
+      final storedRoleRaw = data["role"]?.toString();
+      final storedRole = normalizeRole(storedRoleRaw) ?? selectedRole;
 
       if (storedRole != selectedRole) {
         await handleFailedAttempt(prefs, matricule, attempts);
@@ -124,18 +131,23 @@ class _LoginState extends State<Login> {
         return;
       }
 
-      // Login success - reset attempts
+      // ✅ Login OK → reset des tentatives
       await prefs.setInt('login_attempts_$matricule', 0);
+      await prefs.remove('last_fail_$matricule');
+
+      // ✅ Sauvegardes
       await prefs.setString('loggedInUser', matricule);
+      await prefs.setString('matricule', matricule);
       await prefs.setString('role', selectedRole);
 
       setState(() => isLoading = false);
 
-      // DEMANDEUR EMAIL CHECK
+      // DEMANDEUR EMAIL CHECK (compatible mail/email)
       if (isDemandeur) {
-        final email = data["mail"]?.toString() ?? "";
+        final email =
+            (data["mail"]?.toString() ?? data["email"]?.toString() ?? "")
+                .trim();
         if (email.isEmpty) {
-          // Navigate to email request page first
           if (!mounted) return;
           Navigator.pushReplacement(
             context,
@@ -147,13 +159,14 @@ class _LoginState extends State<Login> {
         }
       }
 
-      // Navigate to main page
+      // Redirection accueil selon rôle
       final homeRoute = homeRouteForRole(selectedRole);
       if (homeRoute == null) {
         if (!mounted) return;
         showError(AppLocalizations.of(context)!.error);
         return;
       }
+
       if (!mounted) return;
       Navigator.pushNamedAndRemoveUntil(
         context,
@@ -163,7 +176,9 @@ class _LoginState extends State<Login> {
     } catch (e) {
       setState(() => isLoading = false);
       if (!mounted) return;
-      showError(AppLocalizations.of(context)!.error);
+
+      // ✅ Pour debug: montre l’erreur réelle
+      showError("Erreur login: $e");
     }
   }
 

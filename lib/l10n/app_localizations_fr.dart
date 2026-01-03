@@ -138,7 +138,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get enrollmentCertificate => 'Attestation d’inscription';
 
   @override
-  String get goodConductCertificate => 'Certificat de bonne conduite';
+  String get goodConductCertificate => 'Attestation de bonne conduite';
 
   @override
   String get other => 'Autre';
@@ -152,4 +152,217 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get chooseAppointmentDate =>
       'Choisissez une date pour votre rendez-vous';
+
+  @override
+  String get saturday => 'Samedi';
+
+  @override
+  String get sunday => 'Dimanche';
+
+  @override
+  String get monday => 'Lundi';
+
+  @override
+  String get tuesday => 'Mardi';
+
+  @override
+  String get wednesday => 'Mercredi';
+
+  @override
+  String get thursday => 'Jeudi';
+
+  @override
+  String get am => 'Avant-midi';
+
+  @override
+  String get pm => 'Après-midi';
+
+  @override
+  String get requestManagement => 'Gestion des demandes';
+
+  @override
+  String get updateRequestStatus => 'Mise à jour les demandes';
+
+  @override
+  String get createRequestsOnSite => 'Créer une demande sur place';
+
+  @override
+  String get viewRequestsOnSite => 'Mise à jour les demandes sur place';
+
+  @override
+  String get viewRequestsFinalizedThisMonth =>
+      'Consulter les demandes finalisées ce mois';
+
+  @override
+  String get studentManagement => 'Gestion des étudiants';
+
+  @override
+  String get manageStudentAccounts => 'Gérer les comptes étudiants';
+
+  @override
+  String get appointmentManagement => 'Gestion des rendez-vous';
+
+  @override
+  String get manageAppointmentSessions => 'Gérer les séances de rendez-vous';
+
+  @override
+  String get titleManageAppointmentSessions =>
+      'Gérer les séances de rendez-vous';
+
+  @override
+  String get descSelectAvailableSlots =>
+      'Choisissez les créneaux libres pour chaque jour';
+
+  @override
+  String get send => 'Envoyer';
+
+  @override
+  String get changeRequestStatesAndSendDocuments =>
+      'Ici vous pouvez changer les états des demandes et envoyer les documents prêts par mail';
+
+  @override
+  String get requester => 'Demandeur';
+
+  @override
+  String get requestType => 'Type de demande';
+
+  @override
+  String get requestDateTime => 'Date et temps de demande';
+
+  @override
+  String get priority => 'Priorité';
+
+  @override
+  String get estimatedDuration => 'Durée estimée';
+
+  @override
+  String get requestStatus => 'État de la demande';
+
+  @override
+  String get sendDocument => 'Envoyer le document';
+
+  @override
+  String get etat_recue => 'reçue';
+
+  @override
+  String get etat_en_cours => 'En cours de traitement';
+
+  @override
+  String get etat_rejetee => 'Rejetée';
+
+  @override
+  String get etat_terminee => 'Terminée';
+
+  @override
+  String get etat_envoyee => 'envoyée';
+
+  @override
+  String get priorite_oui => 'oui';
+
+  @override
+  String get priorite_non => 'non';
+
+  @override
+  String get search => 'Rechercher';
+
+  @override
+  String get updateOnSiteRequests => 'Mise à jour des demandes sur place';
+
+  @override
+  String get updateOrSendRequestsDescription =>
+      'Ici, vous pouvez modifier l’état des demandes ou envoyer les demandes finalisées.';
+
+  @override
+  String get manageStudentAccountsTitle => 'Gérer les comptes étudiants';
+
+  @override
+  String get addStudentsBatch => 'Ajouter un ensemble d’étudiants :';
+
+  @override
+  String get uploadFile => 'Importer un fichier Excel';
+
+  @override
+  String get pickExcelFirst => 'Veuillez d’abord sélectionner un fichier Excel';
+
+  @override
+  String get noValidIdsFound => 'Aucun matricule valide trouvé';
+
+  @override
+  String studentsFound(Object count) {
+    return 'Étudiants trouvés : $count';
+  }
+
+  @override
+  String get excelReadError => 'Erreur lors de la lecture du fichier Excel';
+
+  @override
+  String get addSingleStudent => 'Ajouter un étudiant :';
+
+  @override
+  String get enterStudentId => 'Saisir le matricule d’étudiant';
+
+  @override
+  String get removeStudentsBatch => 'Supprimer un ensemble d’étudiants :';
+
+  @override
+  String studentsReadyToRemove(Object count) {
+    return 'Étudiants prêts à être supprimés : $count';
+  }
+
+  @override
+  String get removeSingleStudent => 'Supprimer un étudiant :';
+
+  @override
+  String get searchStudent => 'Rechercher un étudiant :';
+
+  @override
+  String get sendPreparedRequest => 'Envoyer une demande prête';
+
+  @override
+  String get uploadDocumentInstruction =>
+      'Vous devez télécharger le document ici';
+
+  @override
+  String get uploadDocumentHint => 'Télécharger le document';
+
+  @override
+  String get pickFileFirst => 'Veuillez sélectionner un fichier pdf d\'abord';
+
+  @override
+  String get createOnSiteRequestTitle => 'Créer une demande sur place';
+
+  @override
+  String get createUrgentRequestDescription =>
+      'Vous pouvez ici créer une demande urgente pour un étudiant';
+
+  @override
+  String get viewFinalizedRequestsThisMonthTitle =>
+      'Consulter les demandes traitées ce mois';
+
+  @override
+  String get viewFinalizedRequestsDescription =>
+      'Ici vous pouvez voir les demandes que vous avez finalisées ce mois';
+
+  @override
+  String get manageTimeEstimation => 'Gérer l’estimation de temps';
+
+  @override
+  String get hours => 'Heures';
+
+  @override
+  String get viewAllDocumentRequestsDescription =>
+      'Ici, vous pouvez consulter toutes les demandes de documents que vous avez effectuées';
+
+  @override
+  String get day => 'Jour';
+
+  @override
+  String get timePeriod => 'Période';
+
+  @override
+  String get date => 'Date';
+
+  @override
+  String get viewAllAppointmentsDescription =>
+      'Ici, vous pouvez consulter tous les rendez-vous que vous avez demandés auparavant';
 }

@@ -254,7 +254,7 @@ abstract class AppLocalizations {
   /// **'Complete your account'**
   String get completeYourAccount;
 
-  /// Button text for submitting a form or request
+  ///
   ///
   /// In en, this message translates to:
   /// **'Submit'**
@@ -373,6 +373,402 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Choose a date for your appointment'**
   String get chooseAppointmentDate;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'Saturday'**
+  String get saturday;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'Sunday'**
+  String get sunday;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'Monday'**
+  String get monday;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'Tuesday'**
+  String get tuesday;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'Wednesday'**
+  String get wednesday;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'Thursday'**
+  String get thursday;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'AM'**
+  String get am;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'PM'**
+  String get pm;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'Request Management'**
+  String get requestManagement;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'Update request statuses'**
+  String get updateRequestStatus;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'Create on-site request'**
+  String get createRequestsOnSite;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'Update on-site requests'**
+  String get viewRequestsOnSite;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'View requests finalized this month'**
+  String get viewRequestsFinalizedThisMonth;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'Student Management'**
+  String get studentManagement;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'Manage student accounts'**
+  String get manageStudentAccounts;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'Appointment Management'**
+  String get appointmentManagement;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'Manage appointment sessions'**
+  String get manageAppointmentSessions;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'Manage appointment sessions'**
+  String get titleManageAppointmentSessions;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'Select the available time slots for each day'**
+  String get descSelectAvailableSlots;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get send;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'Here you can change the status of requests and send the ready documents by email'**
+  String get changeRequestStatesAndSendDocuments;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'Requester'**
+  String get requester;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'Request type'**
+  String get requestType;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'Request date and time'**
+  String get requestDateTime;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'Priority'**
+  String get priority;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated duration'**
+  String get estimatedDuration;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'Request status'**
+  String get requestStatus;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'Send document'**
+  String get sendDocument;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'Received'**
+  String get etat_recue;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get etat_en_cours;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected'**
+  String get etat_rejetee;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get etat_terminee;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'Sent'**
+  String get etat_envoyee;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get priorite_oui;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get priorite_non;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get search;
+
+  /// No description provided for @updateOnSiteRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Update On-Site Requests'**
+  String get updateOnSiteRequests;
+
+  /// No description provided for @updateOrSendRequestsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Here you can update the status of requests or send completed requests.'**
+  String get updateOrSendRequestsDescription;
+
+  /// No description provided for @manageStudentAccountsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage Student Accounts'**
+  String get manageStudentAccountsTitle;
+
+  /// No description provided for @addStudentsBatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a group of students:'**
+  String get addStudentsBatch;
+
+  /// No description provided for @uploadFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload an Excel file'**
+  String get uploadFile;
+
+  /// No description provided for @pickExcelFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Please select an Excel file first'**
+  String get pickExcelFirst;
+
+  /// No description provided for @noValidIdsFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No valid student IDs found'**
+  String get noValidIdsFound;
+
+  /// No description provided for @studentsFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Students found: {count}'**
+  String studentsFound(Object count);
+
+  /// No description provided for @excelReadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Error reading the Excel file'**
+  String get excelReadError;
+
+  /// No description provided for @addSingleStudent.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a student:'**
+  String get addSingleStudent;
+
+  /// No description provided for @enterStudentId.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter student ID'**
+  String get enterStudentId;
+
+  /// No description provided for @removeStudentsBatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove a group of students:'**
+  String get removeStudentsBatch;
+
+  /// No description provided for @studentsReadyToRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Students ready to be removed: {count}'**
+  String studentsReadyToRemove(Object count);
+
+  /// No description provided for @removeSingleStudent.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove a student:'**
+  String get removeSingleStudent;
+
+  /// No description provided for @searchStudent.
+  ///
+  /// In en, this message translates to:
+  /// **'Search for a student:'**
+  String get searchStudent;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'Send prepared request'**
+  String get sendPreparedRequest;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'You must upload the document here'**
+  String get uploadDocumentInstruction;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'Upload the document'**
+  String get uploadDocumentHint;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'Please pick a pdf file first'**
+  String get pickFileFirst;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'Create on-site request'**
+  String get createOnSiteRequestTitle;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'Here you can create an urgent request for a student'**
+  String get createUrgentRequestDescription;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'View finalized requests this month'**
+  String get viewFinalizedRequestsThisMonthTitle;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'Here you can see the requests you completed this month'**
+  String get viewFinalizedRequestsDescription;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'Manage time estimation'**
+  String get manageTimeEstimation;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'Hours'**
+  String get hours;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'Here you can view all the document requests you have made'**
+  String get viewAllDocumentRequestsDescription;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get day;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'Time period'**
+  String get timePeriod;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get date;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'Here you can view all the appointments you have previously requested'**
+  String get viewAllAppointmentsDescription;
 }
 
 class _AppLocalizationsDelegate

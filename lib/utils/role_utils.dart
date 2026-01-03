@@ -18,11 +18,11 @@ String? collectionForRole(String? role) {
   final r = normalizeRole(role);
   switch (r) {
     case roleDemandeur:
-      return 'demandeurs';
+      return 'demandeur';
     case roleAgent:
-      return 'agents';
+      return 'agent';
     case roleResponsable:
-      return 'responsables';
+      return 'responsable';
     default:
       return null;
   }
@@ -37,7 +37,7 @@ String? homeRouteForRole(String? role) {
       return '/demande_options';
     case roleAgent:
       // garde la même orthographe que ta route dans main.dart
-      return '/cunsulter_les_demandes';
+      return '/consulter_les_demandes';
     case roleResponsable:
       return '/consulter_les_rendezvous';
     default:

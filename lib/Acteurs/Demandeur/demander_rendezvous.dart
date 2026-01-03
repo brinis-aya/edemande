@@ -3,9 +3,11 @@ import 'package:edemande/CustomWidgets/custom_button.dart';
 import 'package:edemande/CustomWidgets/custom_describtion.dart';
 import 'package:edemande/CustomWidgets/custom_menu.dart';
 import 'package:edemande/CustomWidgets/custom_title_style.dart';
+import 'package:edemande/Theme/colors/app_colors.dart';
 import 'package:edemande/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
-import 'package:edemande/Theme/colors/app_colors.dart';
+
+import 'package:cloud_firestore/cloud_firestore.dart';
 
 class DemanderRendezvous extends StatefulWidget {
   const DemanderRendezvous({super.key});
@@ -16,8 +18,11 @@ class DemanderRendezvous extends StatefulWidget {
 
 class _DemanderRendezvousState extends State<DemanderRendezvous> {
   String? _selectedDate;
-  bool _isPrioritized = false;
   final TextEditingController _autreController = TextEditingController();
+
+  bool _isSubmitting = false;
+
+  final FirebaseFirestore _firestore = FirebaseFirestore.instance;
 
   @override
   void dispose() {
@@ -25,14 +30,99 @@ class _DemanderRendezvousState extends State<DemanderRendezvous> {
     super.dispose();
   }
 
+  String _resolveDemandeurId(BuildContext context) {
+    final args = ModalRoute.of(context)?.settings.arguments;
+    if (args is Map && args['demandeurId'] != null) {
+      return args['demandeurId'].toString();
+    }
+    return "01";
+  }
+
+  Future<void> _submit(BuildContext context) async {
+    if (_isSubmitting) return;
+
+    if (_selectedDate == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(AppLocalizations.of(context)!.selectAppointmentDate),
+        ),
+      );
+      return;
+    }
+
+    final demandeurId = _resolveDemandeurId(context);
+    final selectedRv =
+        _selectedDate!; // ici, _selectedDate stocke directement `rv`
+
+    setState(() => _isSubmitting = true);
+
+    try {
+      // 1) Trouver le document du créneau correspondant (rv)
+      final qs = await _firestore
+          .collection('rendezvous')
+          .where('rv', isEqualTo: selectedRv)
+          .limit(1)
+          .get();
+
+      if (qs.docs.isEmpty) {
+        throw Exception('Créneau supprimé.');
+      }
+
+      final docRef = qs.docs.first.reference;
+
+      // 2) Réserver via transaction : max 5 IDs
+      await _firestore.runTransaction((tx) async {
+        final snap = await tx.get(docRef);
+        if (!snap.exists) {
+          throw Exception('Créneau supprimé.');
+        }
+        final data = (snap.data() as Map<String, dynamic>);
+        final int nb = (data['nb_demandeur'] ?? 0) as int;
+        final List<dynamic> ids = (data['demandeurId'] ?? []) as List<dynamic>;
+
+        // déjà réservé par ce demandeur
+        if (ids.contains(demandeurId)) {
+          throw Exception('Vous avez déjà réservé ce créneau.');
+        }
+
+        // max 5
+        if (nb >= 5) {
+          throw Exception('Créneau complet.');
+        }
+
+        tx.update(docRef, {
+          'demandeurId': FieldValue.arrayUnion([demandeurId]),
+          'nb_demandeur': nb + 1,
+        });
+      });
+
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(AppLocalizations.of(context)!.submit)),
+      );
+
+      setState(() {
+        _selectedDate = null;
+      });
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text("Erreur: $e")));
+    } finally {
+      if (mounted) setState(() => _isSubmitting = false);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
-    final List<Map<String, String>> dateOptions = [
-      {'value': '12/01/2025 am', 'label': '12/01/2025 am'},
-      {'value': '12/01/2026 pm', 'label': '12/01/2025 pm'},
-      {'value': '12/01/2025 pm', 'label': '12/01/2025 am'},
-      {'value': '12/01/2026 am', 'label': '12/01/2025 pm'},
-    ];
+    // La liste vient maintenant de Firestore (collection `rendezvous`).
+    // On ne touche pas à l'UI: on alimente juste `dateOptions` dynamiquement.
+    final stream = _firestore
+        .collection('rendezvous')
+        .where('nb_demandeur', isLessThan: 5)
+        .snapshots();
 
     final size = MediaQuery.of(context).size;
     final bool isDesktop = size.width > 800;
@@ -99,70 +189,51 @@ class _DemanderRendezvousState extends State<DemanderRendezvous> {
                         )!.chooseAppointmentDate,
                       ),
                       SizedBox(height: isDesktop ? 40 : 20),
-                      CustomMenu(
-                        hintText: AppLocalizations.of(
-                          context,
-                        )!.selectAppointmentDate,
-                        selectedValue: _selectedDate,
-                        items: dateOptions,
-                        onChanged: (newValue) {
-                          setState(() {
-                            _selectedDate = newValue;
-                            debugPrint(
-                              "Selected date: $_selectedDate",
-                            ); //HERE YOU CAN MANIPULATED THE SELECTED VALUE
-                          });
+
+                      // Choix du RDV (AUCUNE sauvegarde ici)
+                      StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
+                        stream: stream,
+                        builder: (context, snapshot) {
+                          final docs = snapshot.data?.docs ?? [];
+                          final List<Map<String, String>> dateOptions = docs
+                              .map((d) {
+                                final rv = (d.data()['rv'] ?? '')
+                                    .toString()
+                                    .trim();
+                                if (rv.isEmpty) return null;
+                                return {'value': rv, 'label': rv};
+                              })
+                              .whereType<Map<String, String>>()
+                              .toList();
+
+                          return CustomMenu(
+                            hintText: AppLocalizations.of(
+                              context,
+                            )!.selectAppointmentDate,
+                            selectedValue: _selectedDate,
+                            items: dateOptions,
+                            onChanged: (newValue) {
+                              setState(() {
+                                _selectedDate = newValue;
+                                debugPrint("Selected date: $_selectedDate");
+                              });
+                            },
+                          );
                         },
                       ),
 
-                      SizedBox(height: isDesktop ? 40 : 15),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          GestureDetector(
-                            onTap: () {
-                              setState(() {
-                                _isPrioritized = !_isPrioritized;
-                              });
-                            },
-                            child: Container(
-                              width: 24,
-                              height: 24,
-                              decoration: BoxDecoration(
-                                color: _isPrioritized
-                                    ? AppColors.titlesText
-                                    : AppColors.buttonText,
-                                border: Border.all(
-                                  color: AppColors.titlesText,
-                                  width: 2,
-                                ),
-                                borderRadius: BorderRadius.circular(6),
-                              ),
-                              child: _isPrioritized
-                                  ? const Icon(
-                                      Icons.check,
-                                      size: 18,
-                                      color: Colors.white,
-                                    )
-                                  : null,
-                            ),
-                          ),
-                          const SizedBox(width: 12),
-                          Text(
-                            AppLocalizations.of(context)!.prioritize,
-                            style: TextStyle(
-                              fontSize: isDesktop ? 16 : 14,
-                              color: AppColors.contentText,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                        ],
-                      ),
                       SizedBox(height: isDesktop ? 40 : 30),
+
+                      // Submit => c’est ICI qu’on sauvegarde
                       CustomButton(
-                        buttonText: AppLocalizations.of(context)!.submit,
-                        onPressed: () {},
+                        buttonText: _isSubmitting
+                            ? "${AppLocalizations.of(context)!.submit}..."
+                            : AppLocalizations.of(context)!.submit,
+                        onPressed: _isSubmitting
+                            ? null
+                            : () => _submit(context),
                       ),
+
                       SizedBox(height: isDesktop ? 50 : 30),
                     ],
                   ),

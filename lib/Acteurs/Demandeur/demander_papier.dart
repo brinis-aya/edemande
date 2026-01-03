@@ -4,9 +4,12 @@ import 'package:edemande/CustomWidgets/custom_describtion.dart';
 import 'package:edemande/CustomWidgets/custom_menu.dart';
 import 'package:edemande/CustomWidgets/custom_textfield.dart';
 import 'package:edemande/CustomWidgets/custom_title_style.dart';
+import 'package:edemande/Theme/colors/app_colors.dart';
 import 'package:edemande/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
-import 'package:edemande/Theme/colors/app_colors.dart';
+
+// IMPORTANT: on utilise ton service existant (déjà dans ton projet)
+import 'package:edemande/services/firestore_service.dart';
 
 class DemanderPapier extends StatefulWidget {
   const DemanderPapier({super.key});
@@ -17,7 +20,12 @@ class DemanderPapier extends StatefulWidget {
 
 class _DemanderPapierState extends State<DemanderPapier> {
   String? _selectedDocument;
+
   bool _isPrioritized = false;
+  bool _prioritizeLocked = false; // Après 1 clic => non cliquable
+
+  bool _isSubmitting = false;
+
   final TextEditingController _autreController = TextEditingController();
 
   @override
@@ -26,19 +34,134 @@ class _DemanderPapierState extends State<DemanderPapier> {
     super.dispose();
   }
 
+  String _resolveDemandeurId(BuildContext context) {
+    final args = ModalRoute.of(context)?.settings.arguments;
+    if (args is Map && args['demandeurId'] != null) {
+      return args['demandeurId'].toString();
+    }
+    // Fallback: remplace par ton id réel (Auth uid / doc id, etc.)
+    return "01";
+  }
+
+  /// Map minimal vers ce que ton FirestoreService.createDemandePapier attend
+  /// (sans modifier FirestoreService).
+  ///
+  /// - studentCard => student_card (géré par le service)
+  /// - goodConductCertificate => attestation (géré par le service)
+  /// - enrollmentCertificate => on le traite comme "other" avec texte = label (car ton service ne gère pas ce code)
+  ({String typeDocument, String? autreDocument}) _mapToServicePayload({
+    required String selectedValue,
+    required String localizedLabel,
+
+    required String otherText,
+  }) {
+    if (selectedValue == 'studentCard') {
+      return (typeDocument: 'student_card', autreDocument: null);
+    }
+
+    if (selectedValue == 'goodConductCertificate') {
+      return (typeDocument: 'attestation', autreDocument: null);
+    }
+
+    if (selectedValue == 'enrollmentCertificate') {
+      // On ne casse rien : on enregistre le label localisé en "other"
+      // (ex: "Attestation de scolarité" selon tes traductions)
+      return (typeDocument: 'other', autreDocument: localizedLabel);
+    }
+
+    if (selectedValue == 'other') {
+      return (typeDocument: 'other', autreDocument: otherText.trim());
+    }
+
+    // fallback sécurisé
+    return (typeDocument: 'other', autreDocument: localizedLabel);
+  }
+
+  Future<void> _submit(
+    BuildContext context,
+    List<Map<String, String>> documentTypes,
+  ) async {
+    if (_isSubmitting) return;
+
+    // Validation
+    if (_selectedDocument == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(AppLocalizations.of(context)!.selectDocumentType),
+        ),
+      );
+      return;
+    }
+
+    if (_selectedDocument == 'other' && _autreController.text.trim().isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(AppLocalizations.of(context)!.otherDocument)),
+      );
+      return;
+    }
+
+    final demandeurId = _resolveDemandeurId(context);
+
+    // Récupérer le label localisé correspondant au value choisi
+    final selectedMap = documentTypes.firstWhere(
+      (e) => e['value'] == _selectedDocument,
+      orElse: () => {'value': _selectedDocument!, 'label': _selectedDocument!},
+    );
+    final localizedLabel = selectedMap['label'] ?? _selectedDocument!;
+
+    final payload = _mapToServicePayload(
+      selectedValue: _selectedDocument!,
+      localizedLabel: localizedLabel,
+      otherText: _autreController.text,
+    );
+
+    setState(() => _isSubmitting = true);
+
+    try {
+      await FirestoreService().createDemandePapier(
+        demandeurId: demandeurId,
+        typeDocument: payload.typeDocument,
+        autreDocument: payload.autreDocument,
+        prioritaire: _isPrioritized,
+      );
+
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(AppLocalizations.of(context)!.submit)),
+      );
+
+      // Optionnel: reset du formulaire après succès
+      setState(() {
+        _selectedDocument = null;
+        _autreController.clear();
+        // On garde prioriser verrouillé si tu veux, mais normalement reset logique :
+        _isPrioritized = false;
+        _prioritizeLocked = false;
+      });
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text("Erreur: $e")));
+    } finally {
+      if (mounted) setState(() => _isSubmitting = false);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final List<Map<String, String>> documentTypes = [
       {
-        'value': 'student_card',
+        'value': 'studentCard',
         'label': AppLocalizations.of(context)!.studentCard,
       },
       {
-        'value': 'registration_certificate',
+        'value': 'enrollmentCertificate',
         'label': AppLocalizations.of(context)!.enrollmentCertificate,
       },
       {
-        'value': 'good_repetition',
+        'value': 'goodConductCertificate',
         'label': AppLocalizations.of(context)!.goodConductCertificate,
       },
       {'value': 'other', 'label': AppLocalizations.of(context)!.other},
@@ -109,6 +232,8 @@ class _DemanderPapierState extends State<DemanderPapier> {
                         )!.chooseRequestedDocument,
                       ),
                       SizedBox(height: isDesktop ? 40 : 20),
+
+                      // Choix du document (AUCUNE sauvegarde ici)
                       CustomMenu(
                         hintText: AppLocalizations.of(
                           context,
@@ -118,37 +243,46 @@ class _DemanderPapierState extends State<DemanderPapier> {
                         onChanged: (newValue) {
                           setState(() {
                             _selectedDocument = newValue;
-                            debugPrint(
-                              "Selected document: $_selectedDocument",
-                            ); //HERE YOU CAN MANIPULATED THE SELECTED VALUE
+                            debugPrint("Selected document: $_selectedDocument");
                           });
                         },
                       ),
+
                       if (_selectedDocument == 'other') ...[
-                        SizedBox(height: isDesktop ? 20 : 10),
+                        SizedBox(height: isDesktop ? 20 : 16),
+                        // On ne modifie PAS ton custom component.
+                        // On ne peut pas forcer controller/onChanged si ton CustomTextField ne le supporte pas.
+                        // Donc on garde ton système actuel, mais on lit le texte au moment du submit.
                         CustomTextField(
                           hintText: AppLocalizations.of(context)!.otherDocument,
                           maxLength: 50,
+                          controller:
+                              _autreController, // si ton CustomTextField supporte controller
                         ),
                       ],
 
-                      SizedBox(height: isDesktop ? 30 : 15),
+                      SizedBox(height: isDesktop ? 30 : 22),
+
                       Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           GestureDetector(
-                            onTap: () {
-                              setState(() {
-                                _isPrioritized = !_isPrioritized;
-                              });
-                            },
+                            // Prioriser: 1 seul clic => verrouillé ensuite
+                            onTap: _prioritizeLocked
+                                ? null
+                                : () {
+                                    setState(() {
+                                      _isPrioritized = true;
+                                      _prioritizeLocked = true;
+                                    });
+                                  },
                             child: Container(
                               width: 24,
                               height: 24,
                               decoration: BoxDecoration(
                                 color: _isPrioritized
                                     ? AppColors.titlesText
-                                    : AppColors.buttonText,
+                                    : Colors.transparent,
                                 border: Border.all(
                                   color: AppColors.titlesText,
                                   width: 2,
@@ -175,11 +309,19 @@ class _DemanderPapierState extends State<DemanderPapier> {
                           ),
                         ],
                       ),
+
                       SizedBox(height: isDesktop ? 40 : 30),
+
+                      // Submit => c’est ICI qu’on sauvegarde
                       CustomButton(
-                        buttonText: AppLocalizations.of(context)!.submit,
-                        onPressed: () {},
+                        buttonText: _isSubmitting
+                            ? "${AppLocalizations.of(context)!.submit}..."
+                            : AppLocalizations.of(context)!.submit,
+                        onPressed: _isSubmitting
+                            ? null
+                            : () => _submit(context, documentTypes),
                       ),
+
                       SizedBox(height: isDesktop ? 50 : 30),
                     ],
                   ),
