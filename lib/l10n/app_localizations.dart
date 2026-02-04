@@ -515,8 +515,14 @@ abstract class AppLocalizations {
   ///
   ///
   /// In en, this message translates to:
-  /// **'Request date and time'**
+  /// **'Date and time of the request start'**
   String get requestDateTime;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'Date and time of request end'**
+  String get requestEndDateTime;
 
   ///
   ///
@@ -769,6 +775,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Here you can view all the appointments you have previously requested'**
   String get viewAllAppointmentsDescription;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'Download the report'**
+  String get downloadReport;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly_Report.xlsx'**
+  String get monthlyReportFileName;
 }
 
 class _AppLocalizationsDelegate

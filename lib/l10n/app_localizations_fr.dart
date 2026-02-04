@@ -138,7 +138,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get enrollmentCertificate => 'Attestation d’inscription';
 
   @override
-  String get goodConductCertificate => 'Attestation de bonne conduite';
+  String get goodConductCertificate => 'Certificat de bonne conduite';
 
   @override
   String get other => 'Autre';
@@ -227,7 +227,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get requestType => 'Type de demande';
 
   @override
-  String get requestDateTime => 'Date et temps de demande';
+  String get requestDateTime => 'Date et heure de début de la demande';
+
+  @override
+  String get requestEndDateTime => 'Date et heure de fin de la demande';
 
   @override
   String get priority => 'Priorité';
@@ -365,4 +368,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get viewAllAppointmentsDescription =>
       'Ici, vous pouvez consulter tous les rendez-vous que vous avez demandés auparavant';
+
+  @override
+  String get downloadReport => 'Télécharger le rapport';
+
+  @override
+  String get monthlyReportFileName => 'rapport_mensuel.xlsx';
 }

@@ -182,7 +182,7 @@
   "@enrollmentCertificate": {
     "description": ""
   },
-  "goodConductCertificate": "Attestation de bonne conduite",
+  "goodConductCertificate": "Certificat de bonne conduite",
   "@goodConductCertificate": {
     "description": ""
   },
@@ -281,8 +281,11 @@
   "requestType": "Type de demande",
   "@requestType": { "description": "" },
 
-  "requestDateTime": "Date et temps de demande",
+  "requestDateTime": "Date et heure de début de la demande",
   "@requestDateTime": { "description": "" },
+
+"requestEndDateTime": "Date et heure de fin de la demande",
+"@requestEndDateTime": { "description": "" },
 
   "priority": "Priorité",
   "@priority": { "description": "" },
@@ -427,6 +430,15 @@
   "@date": { "description": "" },
 
   "viewAllAppointmentsDescription": "Ici, vous pouvez consulter tous les rendez-vous que vous avez demandés auparavant",
-  "@viewAllAppointmentsDescription": { "description": "" }
+  "@viewAllAppointmentsDescription": { "description": "" },
+
+  "downloadReport": "Télécharger le rapport",
+  "@downloadReport": {
+    "description": ""
+  },
+  "monthlyReportFileName": "rapport_mensuel.xlsx",
+  "@monthlyReportFileName": {
+    "description": ""
+  }
 
 }

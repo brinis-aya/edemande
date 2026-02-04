@@ -9,6 +9,10 @@ import 'package:edemande/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:edemande/Theme/colors/app_colors.dart';
 
+// added some imports ⭐⭐⭐⭐⭐⭐⭐⭐⭐
+import 'package:edemande/Acteurs/Agent/export_table_to_excel.dart';
+import 'package:edemande/Acteurs/Agent/localization_helper.dart';
+
 class ConsulterDemandesTraitee extends StatefulWidget {
   const ConsulterDemandesTraitee({super.key});
 
@@ -21,6 +25,19 @@ class _ConsulterDemandesTraiteeState extends State<ConsulterDemandesTraitee> {
   // 🔎 Search controller + filter
   final TextEditingController _searchController = TextEditingController();
   String? _searchMatricule; // null = no filter
+
+  // ✅ Cache des données affichées (mêmes données exportées en Excel)
+  // IMPORTANT: on ne change pas le frontend; on conserve simplement en mémoire
+  // les lignes réellement rendues dans le tableau afin de générer un rapport Excel
+  // identique au contenu affiché.
+  final List<String> _exportHeaders = const [
+    'demandeur',
+    'type de demande',
+    'date et temps debut de demande',
+    'date et temps fin de demande',
+    'duree estimee',
+  ];
+  List<List<String>> _exportRows = const [];
 
   @override
   void dispose() {
@@ -194,6 +211,42 @@ class _ConsulterDemandesTraiteeState extends State<ConsulterDemandesTraitee> {
                   ),
                   SizedBox(height: isDesktop ? 20 : 12),
 
+                  // telecharger document ⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐
+                  ElevatedButton.icon(
+                    icon: const Icon(Icons.download),
+                    label: Text(AppLocalizations.of(context)!.downloadReport),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: AppColors.backgroundDark,
+                      foregroundColor: Colors.black,
+                    ),
+                    onPressed: () {
+                      // ✅ Export = exactement le contenu affiché dans le tableau.
+                      // Si l'utilisateur clique avant le chargement, on évite de générer
+                      // un fichier vide.
+                      if (_exportRows.isEmpty) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(
+                            content: Text('Aucune donnée à exporter.'),
+                          ),
+                        );
+                        return;
+                      }
+
+                      exportTableToExcel(
+                        headers: _exportHeaders,
+                        rows: _exportRows,
+                        localizationMap: LocalizationHelper.getLocalizationMap(
+                          context,
+                        ),
+                        fileName: AppLocalizations.of(
+                          context,
+                        )!.monthlyReportFileName,
+                      );
+                    },
+                  ),
+
+                  SizedBox(height: isDesktop ? 20 : 12),
+
                   // 🔎 Search bar + Submit (maintenant fonctionnel)
                   SizedBox(
                     width: isDesktop ? 600 : 300,
@@ -218,6 +271,7 @@ class _ConsulterDemandesTraiteeState extends State<ConsulterDemandesTraitee> {
                       ],
                     ),
                   ),
+
                   SizedBox(height: isDesktop ? 30 : 20),
 
                   StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
@@ -268,7 +322,7 @@ class _ConsulterDemandesTraiteeState extends State<ConsulterDemandesTraitee> {
                                 updated == null
                                     ? ''
                                     : _formatTs(Timestamp.fromDate(updated)),
-                                duree == null ? '' : '$duree',
+                                duree == null ? '' : '$duree h',
                               ],
                             });
                           }
@@ -295,7 +349,7 @@ class _ConsulterDemandesTraiteeState extends State<ConsulterDemandesTraitee> {
                                 updated == null
                                     ? ''
                                     : _formatTs(Timestamp.fromDate(updated)),
-                                duree == null ? '' : '$duree',
+                                duree == null ? '' : '$duree h',
                               ],
                             });
                           }
@@ -317,15 +371,15 @@ class _ConsulterDemandesTraiteeState extends State<ConsulterDemandesTraitee> {
                               )
                               .toList();
 
+                          // ✅ Cache pour l'export Excel
+                          // On copie afin d'éviter un aliasing si Flutter reconstruit.
+                          _exportRows = rows
+                              .map((r) => List<String>.from(r))
+                              .toList();
+
                           return CustomTable(
                             localizedValues: localizedValues,
-                            headers: [
-                              'demandeur',
-                              'type de demande',
-                              'date et temps debut de demande',
-                              'date et temps fin de demande',
-                              'duree estimee',
-                            ],
+                            headers: _exportHeaders,
                             rows: rows,
                           );
                         },

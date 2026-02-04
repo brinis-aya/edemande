@@ -283,8 +283,12 @@
   "requestType": "Request type",
   "@requestType": { "description": "" },
 
-  "requestDateTime": "Request date and time",
+  "requestDateTime": "Date and time of the request start",
   "@requestDateTime": { "description": "" },
+
+"requestEndDateTime": "Date and time of request end",
+"@requestEndDateTime": { "description": "" },
+
 
   "priority": "Priority",
   "@priority": { "description": "" },
@@ -429,6 +433,13 @@
   "@date": { "description": "" },
 
     "viewAllAppointmentsDescription": "Here you can view all the appointments you have previously requested",
-  "@viewAllAppointmentsDescription": { "description": "" }
+  "@viewAllAppointmentsDescription": { "description": "" },
+
+    "downloadReport": "Download the report",
+  "@downloadReport": {
+    "description": ""
+  },
+  "monthlyReportFileName": "Monthly_Report.xlsx",
+  "@monthlyReportFileName": { "description": ""}
 
 }

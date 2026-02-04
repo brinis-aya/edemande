@@ -225,7 +225,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get requestType => 'Request type';
 
   @override
-  String get requestDateTime => 'Request date and time';
+  String get requestDateTime => 'Date and time of the request start';
+
+  @override
+  String get requestEndDateTime => 'Date and time of request end';
 
   @override
   String get priority => 'Priority';
@@ -362,4 +365,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get viewAllAppointmentsDescription =>
       'Here you can view all the appointments you have previously requested';
+
+  @override
+  String get downloadReport => 'Download the report';
+
+  @override
+  String get monthlyReportFileName => 'Monthly_Report.xlsx';
 }

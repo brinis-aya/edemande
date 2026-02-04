@@ -58,11 +58,33 @@ class _CustomTableState extends State<CustomTable> {
   }
 
   int durationToMinutes(String value) {
-    final v = value.toLowerCase().trim();
-    if (v.contains('h')) {
-      return int.parse(v.replaceAll('h', '').trim()) * 60;
+    // Normalisation
+    final v = value.toLowerCase().replaceAll(' ', '').trim();
+
+    if (v.isEmpty) return 0;
+
+    // Cas: juste un nombre -> minutes
+    if (RegExp(r'^\d+$').hasMatch(v)) {
+      return int.tryParse(v) ?? 0;
     }
-    return int.parse(v.replaceAll('min', '').trim());
+
+    // Cas: heures (1h, 1h30, 1 h 30, 1h30min)
+    if (v.contains('h')) {
+      final parts = v.split('h');
+      final hours = int.tryParse(parts[0]) ?? 0;
+
+      int minutes = 0;
+      if (parts.length > 1 && parts[1].isNotEmpty) {
+        final m = RegExp(r'(\d+)').firstMatch(parts[1]);
+        minutes = int.tryParse(m?.group(1) ?? '') ?? 0;
+      }
+
+      return hours * 60 + minutes;
+    }
+
+    // Cas: minutes ou texte quelconque → on extrait le premier nombre
+    final m = RegExp(r'(\d+)').firstMatch(v);
+    return int.tryParse(m?.group(1) ?? '') ?? 0;
   }
 
   bool isLateForRow(int rowIndex) {
