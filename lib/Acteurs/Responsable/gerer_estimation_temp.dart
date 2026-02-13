@@ -149,7 +149,7 @@ class _GererEstimationTempState extends State<GererEstimationTemp> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             CustomAppBar(
-              userName: "user_name",
+              userName: AppLocalizations.of(context)!.responsable,
               options: {
                 AppLocalizations.of(context)!.requestManagement: [
                   {

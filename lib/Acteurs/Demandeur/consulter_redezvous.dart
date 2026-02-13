@@ -64,7 +64,7 @@ class _ConsulterRedezvousState extends State<ConsulterRedezvous> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             CustomAppBar(
-              userName: "user_name",
+              userName: AppLocalizations.of(context)!.demandeur,
               options: {
                 AppLocalizations.of(context)!.newRequest: [
                   {

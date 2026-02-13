@@ -1,4 +1,3 @@
-// lib/services/firestore_service.dart
 import 'package:cloud_firestore/cloud_firestore.dart';
 
 class FirestoreService {
@@ -8,11 +7,9 @@ class FirestoreService {
 
   final FirebaseFirestore _db = FirebaseFirestore.instance;
 
-  // --------------------------------------------------
-  // LOGIN PAR MATRICULE (demandeur / agent / responsable)
-  // --------------------------------------------------
+  // LOGIN
   Future<Map<String, dynamic>> loginWithMatricule({
-    required String roleCollection, // 'demandeur' / 'agent' / 'responsable'
+    required String roleCollection, 
     required String matricule,
     required String password,
   }) async {
@@ -33,12 +30,10 @@ class FirestoreService {
     return {'id': doc.id, ...data};
   }
 
-  // --------------------------------------------------
-  // DEMANDES DE PAPIERS  (collection: 'demandes')
-  // --------------------------------------------------
+  ///////////////////////////////////////////////////////////// DEMANDES DE PAPIERS  
   Future<String> createDemandePapier({
     required String demandeurId,
-    required String typeDocument, // 'student_card' | 'attestation' | 'other'
+    required String typeDocument, 
     String? autreDocument,
     required bool prioritaire,
   }) async {
@@ -58,7 +53,7 @@ class FirestoreService {
     } else {
       typePapier = typeDocument;
     }
-
+//////////////////////////////////////////////////////////////////sérialisation finale
     await docRef.set({
       'demandeurId': demandeurId,
       'type_papier': typePapier,
@@ -85,9 +80,7 @@ class FirestoreService {
         .snapshots();
   }
 
-  // --------------------------------------------------
-  // RENDEZ-VOUS  (collection: 'rendezvous')
-  // --------------------------------------------------
+  // RENDEZ-VOUS  
   Future<String> createRendezvous({
     required String demandeurId,
     required DateTime dateHeure,
@@ -102,7 +95,7 @@ class FirestoreService {
       'dateHeure': Timestamp.fromDate(dateHeure),
       'type': type,
       'prioritaire': prioritaire,
-      'etat': 'en_attente', // on garde 'etat' pour rester cohérent
+      'etat': 'en_attente', 
       'createdAt': FieldValue.serverTimestamp(),
       'updatedAt': FieldValue.serverTimestamp(),
     });

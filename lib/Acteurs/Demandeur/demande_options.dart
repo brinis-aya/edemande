@@ -24,7 +24,7 @@ class DemandeOptions extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             CustomAppBar(
-              userName: "user_name",
+              userName: AppLocalizations.of(context)!.demandeur,
               options: {
                 AppLocalizations.of(context)!.newRequest: [
                   {

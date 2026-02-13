@@ -79,7 +79,7 @@ class _ConsulterPapierState extends State<ConsulterPapier> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             CustomAppBar(
-              userName: "user_name",
+              userName: AppLocalizations.of(context)!.demandeur,
               options: {
                 AppLocalizations.of(context)!.newRequest: [
                   {
@@ -162,7 +162,7 @@ class _ConsulterPapierState extends State<ConsulterPapier> {
                             child: Text("Aucune demande trouvée."),
                           );
                         }
-
+////////////////////////////////////////////////////////////////////////////////////deserialisation
                         final rows = docs.map((d) {
                           final data = d.data();
                           final typePapier = (data['type_papier'] ?? '')

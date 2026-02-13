@@ -8,10 +8,10 @@ import 'package:edemande/CustomWidgets/custom_table.dart';
 import 'package:edemande/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:edemande/Theme/colors/app_colors.dart';
-
-// added some imports ⭐⭐⭐⭐⭐⭐⭐⭐⭐
 import 'package:edemande/Acteurs/Agent/export_table_to_excel.dart';
 import 'package:edemande/Acteurs/Agent/localization_helper.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:edemande/utils/role_utils.dart';
 
 class ConsulterDemandesTraitee extends StatefulWidget {
   const ConsulterDemandesTraitee({super.key});
@@ -22,14 +22,13 @@ class ConsulterDemandesTraitee extends StatefulWidget {
 }
 
 class _ConsulterDemandesTraiteeState extends State<ConsulterDemandesTraitee> {
-  // 🔎 Search controller + filter
+  // Search +filter
   final TextEditingController _searchController = TextEditingController();
   String? _searchMatricule; // null = no filter
 
-  // ✅ Cache des données affichées (mêmes données exportées en Excel)
-  // IMPORTANT: on ne change pas le frontend; on conserve simplement en mémoire
-  // les lignes réellement rendues dans le tableau afin de générer un rapport Excel
-  // identique au contenu affiché.
+  // Rôle courant (stocké dans SharedPreferences au login)
+  String? _currentRole;
+
   final List<String> _exportHeaders = const [
     'demandeur',
     'type de demande',
@@ -38,6 +37,27 @@ class _ConsulterDemandesTraiteeState extends State<ConsulterDemandesTraitee> {
     'duree estimee',
   ];
   List<List<String>> _exportRows = const [];
+
+  @override
+  void initState() {
+    super.initState();
+    _loadCurrentRole();
+  }
+
+  Future<void> _loadCurrentRole() async {
+    final prefs = await SharedPreferences.getInstance();
+    final r = prefs.getString('role');
+    if (!mounted) return;
+    setState(() => _currentRole = r);
+  }
+
+  // ✅ userName dynamique selon role (sans changer le UI)
+  String _appBarUserName(BuildContext context) {
+    final role = normalizeRole(_currentRole);
+    if (role == roleResponsable) return 'Responsable';
+    if (role == roleAgent) return AppLocalizations.of(context)!.agent;
+    return AppLocalizations.of(context)!.agent; // fallback safe
+  }
 
   @override
   void dispose() {
@@ -83,24 +103,22 @@ class _ConsulterDemandesTraiteeState extends State<ConsulterDemandesTraitee> {
         e == 'rejete';
   }
 
-  // ✅ demandes stream (filtré si matricule)
+  // filtré si matricule
   Stream<QuerySnapshot<Map<String, dynamic>>> _demandesStream() {
     Query<Map<String, dynamic>> q = FirebaseFirestore.instance.collection(
       'demandes',
     );
 
     if (_searchMatricule != null && _searchMatricule!.isNotEmpty) {
-      // demandeurId = matricule
       q = q.where('demandeurId', isEqualTo: _searchMatricule);
     }
 
-    // on garde ton ordre actuel
     q = q.orderBy('updatedAt', descending: true);
 
     return q.snapshots();
   }
 
-  // ✅ sur_place stream (filtré si matricule)
+  // filtré si matricule
   Stream<QuerySnapshot<Map<String, dynamic>>> _surPlaceStream() {
     Query<Map<String, dynamic>> q = FirebaseFirestore.instance.collection(
       'demandes_sur_place',
@@ -129,15 +147,12 @@ class _ConsulterDemandesTraiteeState extends State<ConsulterDemandesTraitee> {
     final localizedValues = {
       'recue': AppLocalizations.of(context)!.etat_recue,
       'en cour de traitement': AppLocalizations.of(context)!.etat_en_cours,
-
-      // compat (masc/fem)
       'rejete': AppLocalizations.of(context)!.etat_rejetee,
       'rejetee': AppLocalizations.of(context)!.etat_rejetee,
       'termine': AppLocalizations.of(context)!.etat_terminee,
       'terminee': AppLocalizations.of(context)!.etat_terminee,
       'envoye': AppLocalizations.of(context)!.etat_envoyee,
       'envoyee': AppLocalizations.of(context)!.etat_envoyee,
-
       'oui': AppLocalizations.of(context)!.priorite_oui,
       'non': AppLocalizations.of(context)!.priorite_non,
       'studentCard': AppLocalizations.of(context)!.studentCard,
@@ -156,7 +171,7 @@ class _ConsulterDemandesTraiteeState extends State<ConsulterDemandesTraitee> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             CustomAppBar(
-              userName: "user_name",
+              userName: _appBarUserName(context), // ✅ هنا التغيير فقط
               options: {
                 AppLocalizations.of(context)!.requestManagement: [
                   {
@@ -211,7 +226,6 @@ class _ConsulterDemandesTraiteeState extends State<ConsulterDemandesTraitee> {
                   ),
                   SizedBox(height: isDesktop ? 20 : 12),
 
-                  // telecharger document ⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐
                   ElevatedButton.icon(
                     icon: const Icon(Icons.download),
                     label: Text(AppLocalizations.of(context)!.downloadReport),
@@ -220,9 +234,6 @@ class _ConsulterDemandesTraiteeState extends State<ConsulterDemandesTraitee> {
                       foregroundColor: Colors.black,
                     ),
                     onPressed: () {
-                      // ✅ Export = exactement le contenu affiché dans le tableau.
-                      // Si l'utilisateur clique avant le chargement, on évite de générer
-                      // un fichier vide.
                       if (_exportRows.isEmpty) {
                         ScaffoldMessenger.of(context).showSnackBar(
                           const SnackBar(
@@ -247,7 +258,6 @@ class _ConsulterDemandesTraiteeState extends State<ConsulterDemandesTraitee> {
 
                   SizedBox(height: isDesktop ? 20 : 12),
 
-                  // 🔎 Search bar + Submit (maintenant fonctionnel)
                   SizedBox(
                     width: isDesktop ? 600 : 300,
                     child: Row(
@@ -300,10 +310,8 @@ class _ConsulterDemandesTraiteeState extends State<ConsulterDemandesTraitee> {
 
                           final List<Map<String, dynamic>> merged = [];
 
-                          // -------- demandes --------
                           for (final doc in snapDemandes.data!.docs) {
                             final d = doc.data();
-
                             final etat = (d['etat'] ?? '').toString();
                             if (!_etatIsFinal(etat)) continue;
 
@@ -327,10 +335,8 @@ class _ConsulterDemandesTraiteeState extends State<ConsulterDemandesTraitee> {
                             });
                           }
 
-                          // ---- demandes_sur_place ----
                           for (final doc in snapSurPlace.data!.docs) {
                             final d = doc.data();
-
                             final etat = (d['etat'] ?? '').toString();
                             if (!_etatIsFinal(etat)) continue;
 
@@ -371,8 +377,6 @@ class _ConsulterDemandesTraiteeState extends State<ConsulterDemandesTraitee> {
                               )
                               .toList();
 
-                          // ✅ Cache pour l'export Excel
-                          // On copie afin d'éviter un aliasing si Flutter reconstruit.
                           _exportRows = rows
                               .map((r) => List<String>.from(r))
                               .toList();

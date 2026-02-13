@@ -6,8 +6,8 @@ import 'package:edemande/CustomWidgets/custom_title_style.dart';
 import 'package:edemande/Theme/colors/app_colors.dart';
 import 'package:edemande/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
-
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class DemanderRendezvous extends StatefulWidget {
   const DemanderRendezvous({super.key});
@@ -24,6 +24,21 @@ class _DemanderRendezvousState extends State<DemanderRendezvous> {
 
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
 
+  String? _demandeurId;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadDemandeurId();
+  }
+
+  Future<void> _loadDemandeurId() async {
+    final prefs = await SharedPreferences.getInstance();
+    setState(() {
+      _demandeurId = prefs.getString('matricule');
+    });
+  }
+
   @override
   void dispose() {
     _autreController.dispose();
@@ -35,7 +50,7 @@ class _DemanderRendezvousState extends State<DemanderRendezvous> {
     if (args is Map && args['demandeurId'] != null) {
       return args['demandeurId'].toString();
     }
-    return "01";
+    return _demandeurId ?? "";
   }
 
   Future<void> _submit(BuildContext context) async {
@@ -51,6 +66,16 @@ class _DemanderRendezvousState extends State<DemanderRendezvous> {
     }
 
     final demandeurId = _resolveDemandeurId(context);
+
+    if (demandeurId.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Erreur: matricule demandeur introuvable.'),
+        ),
+      );
+      return;
+    }
+
     final selectedRv =
         _selectedDate!; // ici, _selectedDate stocke directement `rv`
 
@@ -138,7 +163,7 @@ class _DemanderRendezvousState extends State<DemanderRendezvous> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             CustomAppBar(
-              userName: "user_name",
+              userName: AppLocalizations.of(context)!.demandeur,
               options: {
                 AppLocalizations.of(context)!.newRequest: [
                   {

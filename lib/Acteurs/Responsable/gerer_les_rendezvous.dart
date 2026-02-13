@@ -196,7 +196,7 @@ class _GererLesRendezvousState extends State<GererLesRendezvous> {
           children: [
             // Top bar
             CustomAppBar(
-              userName: "user_name",
+              userName: AppLocalizations.of(context)!.responsable,
               options: {
                 AppLocalizations.of(context)!.requestManagement: [
                   {

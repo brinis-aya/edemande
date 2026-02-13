@@ -24,9 +24,9 @@ import 'package:edemande/Acteurs/Demandeur/demander_papier.dart';
 import 'package:edemande/Acteurs/Demandeur/demander_rendezvous.dart';
 
 Future<void> main() async {
-  WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
-
+  WidgetsFlutterBinding.ensureInitialized();//utiliser des plugins async au démarrage (Firebase, SharedPreferences)
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform); //initialise l’app Firebase avec la configuration
+//firebase-options==  accéder à Firestore dans le reste du code
   final SharedPreferences prefs = await SharedPreferences.getInstance();
   final String? savedMatricule = prefs.getString('loggedInUser');
   final String? savedRole = prefs.getString('role');
@@ -148,8 +148,6 @@ class _MyAppState extends State<MyApp> {
         // Agent
         '/mise_ajour_les_demandes': (context) => const MiseAjourLesDemandes(),
 
-        // ✅ ALIAS FIX: ta route qui crash
-        // Si un ancien code appelle /consulter_les_demandes, on l’envoie vers une page existante.
         '/consulter_les_demandes': (context) => const MiseAjourLesDemandes(),
 
         '/envoyer_demande_par_mail': (context) => const EnvoyerDemandeParMail(),

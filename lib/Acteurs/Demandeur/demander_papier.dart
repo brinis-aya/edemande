@@ -7,8 +7,8 @@ import 'package:edemande/CustomWidgets/custom_title_style.dart';
 import 'package:edemande/Theme/colors/app_colors.dart';
 import 'package:edemande/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
-// IMPORTANT: on utilise ton service existant (déjà dans ton projet)
 import 'package:edemande/services/firestore_service.dart';
 
 class DemanderPapier extends StatefulWidget {
@@ -20,6 +20,7 @@ class DemanderPapier extends StatefulWidget {
 
 class _DemanderPapierState extends State<DemanderPapier> {
   String? _selectedDocument;
+  String? _demandeurId;
 
   bool _isPrioritized = false;
   bool _prioritizeLocked = false; // Après 1 clic => non cliquable
@@ -27,6 +28,19 @@ class _DemanderPapierState extends State<DemanderPapier> {
   bool _isSubmitting = false;
 
   final TextEditingController _autreController = TextEditingController();
+  @override
+  void initState() {
+    super.initState();
+    _loadDemandeurId();
+  }
+
+  Future<void> _loadDemandeurId() async {
+    final prefs = await SharedPreferences.getInstance();
+    if (!mounted) return;
+    setState(() {
+      _demandeurId = prefs.getString('matricule');
+    });
+  }
 
   @override
   void dispose() {
@@ -39,16 +53,9 @@ class _DemanderPapierState extends State<DemanderPapier> {
     if (args is Map && args['demandeurId'] != null) {
       return args['demandeurId'].toString();
     }
-    // Fallback: remplace par ton id réel (Auth uid / doc id, etc.)
-    return "01";
+    return _demandeurId ?? "";
   }
 
-  /// Map minimal vers ce que ton FirestoreService.createDemandePapier attend
-  /// (sans modifier FirestoreService).
-  ///
-  /// - studentCard => student_card (géré par le service)
-  /// - goodConductCertificate => attestation (géré par le service)
-  /// - enrollmentCertificate => on le traite comme "other" avec texte = label (car ton service ne gère pas ce code)
   ({String typeDocument, String? autreDocument}) _mapToServicePayload({
     required String selectedValue,
     required String localizedLabel,
@@ -64,8 +71,6 @@ class _DemanderPapierState extends State<DemanderPapier> {
     }
 
     if (selectedValue == 'enrollmentCertificate') {
-      // On ne casse rien : on enregistre le label localisé en "other"
-      // (ex: "Attestation de scolarité" selon tes traductions)
       return (typeDocument: 'other', autreDocument: localizedLabel);
     }
 
@@ -102,6 +107,15 @@ class _DemanderPapierState extends State<DemanderPapier> {
 
     final demandeurId = _resolveDemandeurId(context);
 
+    if (demandeurId.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text("Erreur: matricule demandeur introuvable."),
+        ),
+      );
+      return;
+    }
+
     // Récupérer le label localisé correspondant au value choisi
     final selectedMap = documentTypes.firstWhere(
       (e) => e['value'] == _selectedDocument,
@@ -116,7 +130,7 @@ class _DemanderPapierState extends State<DemanderPapier> {
     );
 
     setState(() => _isSubmitting = true);
-
+/////////////////////////////////////////////////////////////////////////////////serialisations(prepa_valeur)
     try {
       await FirestoreService().createDemandePapier(
         demandeurId: demandeurId,
@@ -131,11 +145,9 @@ class _DemanderPapierState extends State<DemanderPapier> {
         SnackBar(content: Text(AppLocalizations.of(context)!.submit)),
       );
 
-      // Optionnel: reset du formulaire après succès
       setState(() {
         _selectedDocument = null;
         _autreController.clear();
-        // On garde prioriser verrouillé si tu veux, mais normalement reset logique :
         _isPrioritized = false;
         _prioritizeLocked = false;
       });
@@ -181,7 +193,7 @@ class _DemanderPapierState extends State<DemanderPapier> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             CustomAppBar(
-              userName: "user_name",
+              userName: AppLocalizations.of(context)!.demandeur,
               options: {
                 AppLocalizations.of(context)!.newRequest: [
                   {
@@ -250,14 +262,11 @@ class _DemanderPapierState extends State<DemanderPapier> {
 
                       if (_selectedDocument == 'other') ...[
                         SizedBox(height: isDesktop ? 20 : 16),
-                        // On ne modifie PAS ton custom component.
-                        // On ne peut pas forcer controller/onChanged si ton CustomTextField ne le supporte pas.
-                        // Donc on garde ton système actuel, mais on lit le texte au moment du submit.
+
                         CustomTextField(
                           hintText: AppLocalizations.of(context)!.otherDocument,
                           maxLength: 50,
-                          controller:
-                              _autreController, // si ton CustomTextField supporte controller
+                          controller: _autreController,
                         ),
                       ],
 
@@ -267,7 +276,6 @@ class _DemanderPapierState extends State<DemanderPapier> {
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           GestureDetector(
-                            // Prioriser: 1 seul clic => verrouillé ensuite
                             onTap: _prioritizeLocked
                                 ? null
                                 : () {
@@ -312,7 +320,6 @@ class _DemanderPapierState extends State<DemanderPapier> {
 
                       SizedBox(height: isDesktop ? 40 : 30),
 
-                      // Submit => c’est ICI qu’on sauvegarde
                       CustomButton(
                         buttonText: _isSubmitting
                             ? "${AppLocalizations.of(context)!.submit}..."

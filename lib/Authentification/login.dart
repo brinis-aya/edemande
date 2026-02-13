@@ -106,7 +106,6 @@ class _LoginState extends State<Login> {
       }
 
       final data = doc.data() ?? {};
-
       final storedPassword = data["password"]?.toString() ?? "";
 
       // ✅ SAFE: pas de cast "as String?" qui peut casser
@@ -138,7 +137,10 @@ class _LoginState extends State<Login> {
       // ✅ Sauvegardes
       await prefs.setString('loggedInUser', matricule);
       await prefs.setString('matricule', matricule);
-      await prefs.setString('role', selectedRole);
+
+      // ✅ IMPORTANT: sauvegarder le rôle réellement validé (normalisé)
+      // (évite les décalages casse/espaces entre sélection UI et Firestore)
+      await prefs.setString('role', storedRole);
 
       setState(() => isLoading = false);
 
@@ -177,7 +179,6 @@ class _LoginState extends State<Login> {
       setState(() => isLoading = false);
       if (!mounted) return;
 
-      // ✅ Pour debug: montre l’erreur réelle
       showError("Erreur login: $e");
     }
   }
@@ -192,7 +193,6 @@ class _LoginState extends State<Login> {
     final double topPadding = isDesktop ? 10 : 30;
     final double logoSize = isDesktop ? 150 : 120;
     final double fontSizeTitle = isDesktop ? 22 : 20;
-    final double fontSizeText = isDesktop ? 14 : 13;
 
     Widget loginForm() {
       final double topOffset = isDesktop ? 30 : 15;
@@ -239,20 +239,6 @@ class _LoginState extends State<Login> {
                             buttonText: AppLocalizations.of(context)!.login,
                             onPressed: loginUser,
                           ),
-                    const SizedBox(height: 25),
-                    GestureDetector(
-                      onTap: () {},
-                      child: Text(
-                        AppLocalizations.of(context)!.forgotPassword,
-                        style: TextStyle(
-                          fontSize: fontSizeText,
-                          color: AppColors.contentText,
-                          decoration: TextDecoration.underline,
-                          decorationColor: AppColors.contentText,
-                          decorationThickness: 1.2,
-                        ),
-                      ),
-                    ),
                     SizedBox(height: bottomPadding),
                   ],
                 ),
