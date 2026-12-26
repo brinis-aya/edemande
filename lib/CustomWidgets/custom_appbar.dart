@@ -1,70 +1,88 @@
+import 'package:edemande/Data/demandes.dart';
+import 'package:edemande/Localization/labels.dart';
+import 'package:edemande/Localization/language_selector.dart';
 import 'package:edemande/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:edemande/Theme/colors/app_colors.dart';
 
+/// Top bar for signed-in pages: logo, current user and role, language, logout.
 class CustomAppBar extends StatelessWidget {
-  final String userName;
-
-  const CustomAppBar({super.key, required this.userName});
+  const CustomAppBar({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final size = MediaQuery.of(context).size;
-    final bool isDesktop = size.width > 800;
-
-    final double horizontalPadding = isDesktop ? 30 : 16;
-    final double barHeight = isDesktop ? 60 : 50;
-    final double logoSize = isDesktop ? 38 : 30;
-    final double fontSizeTitle = isDesktop ? 18 : 14;
-    final double fontSizeUser = isDesktop ? 16 : 12;
+    final t = AppLocalizations.of(context)!;
+    final user = DemandeStore.instance.user;
+    final isDesktop = MediaQuery.of(context).size.width > 800;
 
     return Container(
-      width: double.infinity,
-      height: barHeight,
-      color: AppColors.backgroundDark, // Top bar color
-      padding: EdgeInsets.symmetric(horizontal: horizontalPadding),
+      height: 64,
+      color: AppColors.primary,
+      padding: EdgeInsets.symmetric(horizontal: isDesktop ? 32 : 12),
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          // ---------------- LEFT SIDE: Logo + App Name ----------------
-          Row(
-            children: [
-              Image.asset(
-                "assets/icons/AppIcon.png",
-                width: logoSize,
-                height: logoSize,
-              ),
-              const SizedBox(width: 12),
-              Text(
-                AppLocalizations.of(context)!.edemande,
-                style: TextStyle(
-                  color: AppColors.logoText,
-                  fontSize: fontSizeTitle,
-                  fontWeight: FontWeight.bold,
-                  letterSpacing: 1,
-                ),
-              ),
-            ],
+          Container(
+            padding: const EdgeInsets.all(4),
+            decoration: BoxDecoration(
+              color: AppColors.surface,
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: Image.asset('assets/icons/AppIcon.png', width: 28, height: 28),
           ),
-
-          // ---------------- RIGHT SIDE: Profile Icon + User Name ----------------
-          Row(
-            children: [
-              Text(
-                userName,
-                style: TextStyle(
-                  color: AppColors.logoText,
-                  fontSize: fontSizeUser,
-                  fontWeight: FontWeight.w600,
+          const SizedBox(width: 12),
+          Text(
+            t.edemande,
+            style: const TextStyle(
+              color: AppColors.logoText,
+              fontSize: 17,
+              fontWeight: FontWeight.w800,
+              letterSpacing: 2,
+            ),
+          ),
+          const Spacer(),
+          const LanguageSelector(),
+          const SizedBox(width: 12),
+          if (user != null) ...[
+            if (isDesktop)
+              Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  Text(
+                    user.name,
+                    style: const TextStyle(
+                      color: AppColors.logoText,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  Text(
+                    user.role.label(t),
+                    style: const TextStyle(color: Color(0xB3FFFFFF), fontSize: 12),
+                  ),
+                ],
+              ),
+            const SizedBox(width: 10),
+            CircleAvatar(
+              radius: 18,
+              backgroundColor: AppColors.accent,
+              child: Text(
+                user.name.characters.first,
+                style: const TextStyle(
+                  color: AppColors.primaryDark,
+                  fontWeight: FontWeight.w800,
                 ),
               ),
-              const SizedBox(width: 10),
-              Image.asset(
-                "assets/icons/profileIcon.png",
-                width: logoSize - 2,
-                height: logoSize - 2,
-              ),
-            ],
+            ),
+          ],
+          IconButton(
+            tooltip: t.logout,
+            icon: const Icon(Icons.logout, color: AppColors.logoText),
+            onPressed: () async {
+              await DemandeStore.instance.signOut();
+              if (context.mounted) {
+                Navigator.pushNamedAndRemoveUntil(context, '/', (_) => false);
+              }
+            },
           ),
         ],
       ),

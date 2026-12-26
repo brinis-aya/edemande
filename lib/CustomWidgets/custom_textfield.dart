@@ -3,57 +3,63 @@ import 'package:flutter/material.dart';
 
 class CustomTextField extends StatelessWidget {
   final String hintText;
-  final TextEditingController? controller; // Add this line
-  final bool obscureText; // Add this line
+  final TextEditingController? controller;
+  final bool obscureText;
   final int maxLines;
+  final IconData? icon;
+  final FormFieldValidator<String>? validator;
+  final ValueChanged<String>? onSubmitted;
+
   const CustomTextField({
     super.key,
     required this.hintText,
-    this.controller, // Add this line
-    this.obscureText = false, // Add this line
+    this.controller,
+    this.obscureText = false,
     this.maxLines = 1,
+    this.icon,
+    this.validator,
+    this.onSubmitted,
   });
 
   @override
   Widget build(BuildContext context) {
+    OutlineInputBorder border(Color c, [double w = 1]) => OutlineInputBorder(
+      borderRadius: BorderRadius.circular(12),
+      borderSide: BorderSide(color: c, width: w),
+    );
+
     return Theme(
-      // VISIBLE: Wrap with Theme to customize cursor and selection color
       data: Theme.of(context).copyWith(
-        textSelectionTheme: TextSelectionThemeData(
-          cursorColor: AppColors.cursorColor, // VISIBLE: Custom cursor color
-          selectionColor:
-              AppColors.selectedText, // VISIBLE: Custom text highlight color
-          selectionHandleColor: AppColors.selectedText, // VISIBLE: Handle color
+        textSelectionTheme: const TextSelectionThemeData(
+          cursorColor: AppColors.cursorColor,
+          selectionColor: AppColors.selectedText,
+          selectionHandleColor: AppColors.primary,
         ),
       ),
-      child: TextField(
+      child: TextFormField(
         controller: controller,
         obscureText: obscureText,
         maxLines: maxLines,
+        validator: validator,
+        onFieldSubmitted: onSubmitted,
         decoration: InputDecoration(
-          border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(30),
-            borderSide: const BorderSide(color: Colors.transparent, width: 0),
+          labelText: hintText,
+          labelStyle: const TextStyle(color: AppColors.textFieldHint),
+          prefixIcon: icon == null
+              ? null
+              : Icon(icon, color: AppColors.mutedText),
+          border: border(AppColors.textFieldOutline),
+          enabledBorder: border(AppColors.textFieldOutline),
+          focusedBorder: border(AppColors.textFieldBorder, 2),
+          errorBorder: border(AppColors.danger),
+          focusedErrorBorder: border(AppColors.danger, 2),
+          contentPadding: const EdgeInsets.symmetric(
+            horizontal: 16,
+            vertical: 16,
           ),
-          enabledBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(30),
-            borderSide: const BorderSide(color: Colors.transparent, width: 0),
-          ),
-          focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(30),
-            borderSide: BorderSide(color: AppColors.textFieldBorder, width: 2),
-          ),
-          contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
           filled: true,
           fillColor: AppColors.textFieldBackground,
-          hintText: hintText,
-          hintStyle: TextStyle(
-            fontSize: 15,
-            fontWeight: FontWeight.w400,
-            color: AppColors.textFieldHint,
-          ),
         ),
-        textAlign: TextAlign.center,
       ),
     );
   }

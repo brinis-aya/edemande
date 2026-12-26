@@ -1,39 +1,107 @@
 {
   "@@locale": "en",
   "login": "Login",
-  "@login": {
-    "description": ""
-  },
   "signInToContinue": "Sign in to continue",
-  "@signInToContinue": {
-    "description": ""
-  },
   "email": "Email",
-  "@email": {
-    "description": ""
-  },
   "password": "Password",
-  "@password": {
-    "description": ""
-  },
   "forgotPassword": "Forgot Password?",
-  "@forgotPassword": {
-    "description": ""
-  },
   "edemande": "EDEMANDE",
-  "@edemande": {
-    "description": ""
+  "french": "French",
+  "english": "English",
+  "appTagline": "Your university paperwork, online.",
+  "appPitch1": "Request your certificates in a few clicks",
+  "appPitch2": "Follow every step in real time",
+  "appPitch3": "No more queues at the office",
+  "demoAccounts": "Demo accounts (password: {password})",
+  "@demoAccounts": {
+    "placeholders": { "password": { "type": "String" } }
   },
-    "french": "French",
-  "@french": {
-    "description": ""
+  "demoNotice": "Powered by Firebase and Gemini AI.",
+  "enterEmailFirst": "Enter your e-mail first.",
+  "resetSent": "Password reset e-mail sent.",
+  "noAccount": "No account yet?",
+  "createAccount": "Create an account",
+  "signupSubtitle": "Students: register to request your documents.",
+  "fullName": "Full name",
+  "badCredentials": "Wrong e-mail or password.",
+  "emailInUse": "This e-mail is already used.",
+  "weakPassword": "Password: at least 6 characters.",
+  "tooManyRequests": "Too many attempts. Try again later.",
+  "genericError": "Something went wrong ({code}).",
+  "@genericError": {
+    "placeholders": { "code": { "type": "String" } }
   },
-    "english": "English",
-  "@english": {
-    "description": ""
+  "aiAssistant": "AI assistant",
+  "aiNeedHint": "Describe your need, e.g. \"I need a paper for my visa\"",
+  "aiFill": "Fill with AI",
+  "aiUnavailable": "The AI assistant is unavailable right now.",
+  "aiReview": "AI review",
+  "aiSaysForward": "AI suggests forwarding:",
+  "aiSaysReject": "AI suggests rejecting:",
+  "studentNeed": "Student's words: {text}",
+  "@studentNeed": {
+    "placeholders": { "text": { "type": "String" } }
   },
-   "pageContent": "page Content",
-  "@pageContent": {
-    "description": ""
+  "fieldRequired": "Required",
+  "logout": "Log out",
+  "roleEtudiant": "Student",
+  "roleAssistante": "Assistant",
+  "roleChefService": "Head of department",
+  "roleViceDoyen": "Vice-dean",
+  "typeScolarite": "Certificate of enrolment",
+  "typeReleveNotes": "Transcript of records",
+  "typeReussite": "Pass certificate",
+  "typeStage": "Internship agreement",
+  "typeCarte": "Student card duplicate",
+  "stageAssistante": "With the assistant",
+  "stageChefService": "With the head of department",
+  "stageViceDoyen": "Awaiting vice-dean signature",
+  "stageReady": "Ready to collect",
+  "stageRejected": "Rejected",
+  "stepSubmitted": "Submitted",
+  "stepChecked": "Checked",
+  "stepValidated": "Validated",
+  "stepSigned": "Signed",
+  "helloUser": "Hello, {name}",
+  "@helloUser": {
+    "placeholders": { "name": { "type": "String" } }
+  },
+  "studentSubtitle": "Request your documents and follow their progress.",
+  "staffSubtitle": "Requests waiting for your decision.",
+  "newRequest": "New request",
+  "requestType": "Document type",
+  "motif": "Reason (optional)",
+  "submit": "Submit",
+  "cancel": "Cancel",
+  "myRequests": "My requests",
+  "noRequests": "No requests yet. Create your first one!",
+  "statTotal": "Total",
+  "statInProgress": "In progress",
+  "statReady": "Ready",
+  "statRejected": "Rejected",
+  "statToProcess": "To process",
+  "statHandled": "Handled",
+  "toProcess": "To process",
+  "history": "History",
+  "nothingToProcess": "Nothing left to process. Well done!",
+  "nothingHandled": "You have not handled any request yet.",
+  "forward": "Forward",
+  "sign": "Sign",
+  "reject": "Reject",
+  "rejectReason": "Reason for rejection",
+  "requestSent": "Request sent",
+  "requestForwarded": "Request forwarded",
+  "requestSigned": "Request signed: the student can collect it",
+  "requestRejected": "Request rejected",
+  "submittedOn": "Submitted on {date}",
+  "@submittedOn": {
+    "placeholders": { "date": { "type": "String" } }
+  },
+  "rejectedBecause": "Rejected by {role}: {reason}",
+  "@rejectedBecause": {
+    "placeholders": {
+      "role": { "type": "String" },
+      "reason": { "type": "String" }
+    }
   }
 }

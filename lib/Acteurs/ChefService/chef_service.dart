@@ -1,29 +1,11 @@
-import 'package:edemande/CustomWidgets/custom_appbar.dart';
+import 'package:edemande/Acteurs/staff_inbox.dart';
+import 'package:edemande/Data/demandes.dart';
 import 'package:flutter/material.dart';
-import 'package:edemande/Theme/colors/app_colors.dart';
 
 class ChefService extends StatelessWidget {
   const ChefService({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.backgroundLight,
-      body: Column(
-        children: [
-          const CustomAppBar(
-            userName: "chefService_name",
-          ), //bring it from data base _________________
-          Expanded(
-            child: Center(
-              child: Text(
-                "Page Content",
-                style: TextStyle(color: AppColors.contentText, fontSize: 18),
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
+  Widget build(BuildContext context) =>
+      const StaffInbox(role: Role.chefService);
 }

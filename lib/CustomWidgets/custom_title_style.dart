@@ -9,11 +9,11 @@ class CustomTitleStyle extends StatelessWidget {
   Widget build(BuildContext context) {
     return Text(
       titleText,
-      textAlign: TextAlign.center,
-      style: TextStyle(
-        fontSize: 40,
-        fontWeight: FontWeight.bold,
+      style: const TextStyle(
+        fontSize: 30,
+        fontWeight: FontWeight.w800,
         color: AppColors.titlesText,
+        letterSpacing: -0.5,
       ),
     );
   }

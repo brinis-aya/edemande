@@ -1,39 +1,86 @@
 {
   "@@locale": "fr",
   "login": "Connexion",
-  "@login": {
-    "description": ""
-  },
   "signInToContinue": "Connectez-vous pour continuer",
-  "@signInToContinue": {
-    "description": ""
-  },
   "email": "Adresse e-mail",
-  "@email": {
-    "description": ""
-  },
   "password": "Mot de passe",
-  "@password": {
-    "description": ""
-  },
   "forgotPassword": "Mot de passe oublié ?",
-  "@forgotPassword": {
-    "description": ""
-  },
   "edemande": "EDEMANDE",
-  "@edemande": {
-    "description": ""
-  },
-    "french": "Français",
-  "@french": {
-    "description": ""
-  },
-    "english": "Anglais",
-  "@english": {
-    "description": ""
-  },
-   "pageContent": "Contenu de la page",
-  "@pageContent": {
-    "description": ""
-  }
+  "french": "Français",
+  "english": "Anglais",
+  "appTagline": "Vos démarches universitaires, en ligne.",
+  "appPitch1": "Demandez vos attestations en quelques clics",
+  "appPitch2": "Suivez chaque étape en temps réel",
+  "appPitch3": "Fini les files d'attente au bureau",
+  "demoAccounts": "Comptes de démo (mot de passe : {password})",
+  "demoNotice": "Propulsé par Firebase et l'IA Gemini.",
+  "enterEmailFirst": "Saisissez d'abord votre e-mail.",
+  "resetSent": "E-mail de réinitialisation envoyé.",
+  "noAccount": "Pas encore de compte ?",
+  "createAccount": "Créer un compte",
+  "signupSubtitle": "Étudiants : inscrivez-vous pour demander vos documents.",
+  "fullName": "Nom complet",
+  "badCredentials": "E-mail ou mot de passe incorrect.",
+  "emailInUse": "Cet e-mail est déjà utilisé.",
+  "weakPassword": "Mot de passe : 6 caractères minimum.",
+  "tooManyRequests": "Trop de tentatives. Réessayez plus tard.",
+  "genericError": "Une erreur est survenue ({code}).",
+  "aiAssistant": "Assistant IA",
+  "aiNeedHint": "Décrivez votre besoin, ex. « il me faut un papier pour mon visa »",
+  "aiFill": "Remplir avec l'IA",
+  "aiUnavailable": "L'assistant IA est indisponible pour le moment.",
+  "aiReview": "Avis IA",
+  "aiSaysForward": "L'IA suggère de transmettre :",
+  "aiSaysReject": "L'IA suggère de rejeter :",
+  "studentNeed": "Besoin exprimé : {text}",
+  "fieldRequired": "Champ requis",
+  "logout": "Déconnexion",
+  "roleEtudiant": "Étudiant",
+  "roleAssistante": "Assistante",
+  "roleChefService": "Chef de service",
+  "roleViceDoyen": "Vice-doyen",
+  "typeScolarite": "Certificat de scolarité",
+  "typeReleveNotes": "Relevé de notes",
+  "typeReussite": "Attestation de réussite",
+  "typeStage": "Convention de stage",
+  "typeCarte": "Duplicata de carte étudiant",
+  "stageAssistante": "Chez l'assistante",
+  "stageChefService": "Chez le chef de service",
+  "stageViceDoyen": "En attente de signature",
+  "stageReady": "Prête à retirer",
+  "stageRejected": "Rejetée",
+  "stepSubmitted": "Déposée",
+  "stepChecked": "Vérifiée",
+  "stepValidated": "Validée",
+  "stepSigned": "Signée",
+  "helloUser": "Bonjour, {name}",
+  "studentSubtitle": "Demandez vos documents et suivez leur avancement.",
+  "staffSubtitle": "Demandes en attente de votre décision.",
+  "newRequest": "Nouvelle demande",
+  "requestType": "Type de document",
+  "motif": "Motif (facultatif)",
+  "submit": "Envoyer",
+  "cancel": "Annuler",
+  "myRequests": "Mes demandes",
+  "noRequests": "Aucune demande pour le moment. Créez la première !",
+  "statTotal": "Total",
+  "statInProgress": "En cours",
+  "statReady": "Prêtes",
+  "statRejected": "Rejetées",
+  "statToProcess": "À traiter",
+  "statHandled": "Traitées",
+  "toProcess": "À traiter",
+  "history": "Historique",
+  "nothingToProcess": "Plus rien à traiter. Bravo !",
+  "nothingHandled": "Vous n'avez encore traité aucune demande.",
+  "forward": "Transmettre",
+  "sign": "Signer",
+  "reject": "Rejeter",
+  "rejectReason": "Motif du rejet",
+  "requestSent": "Demande envoyée",
+  "requestForwarded": "Demande transmise",
+  "requestSigned": "Demande signée : l'étudiant peut la retirer",
+  "requestRejected": "Demande rejetée",
+  "submittedOn": "Déposée le {date}",
+  "rejectedBecause": "Rejetée par {role} : {reason}"
 }

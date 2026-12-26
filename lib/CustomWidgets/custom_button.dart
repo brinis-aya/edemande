@@ -17,37 +17,20 @@ class CustomButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(borderRadius: BorderRadius.circular(10)),
-      child: ElevatedButton(
+    return SizedBox(
+      width: double.infinity,
+      height: 50,
+      child: FilledButton(
         onPressed: onPressed,
-        style: ButtonStyle(
-          fixedSize: WidgetStateProperty.all(Size(270, 45)),
-          backgroundColor: WidgetStateProperty.all(
-            buttonColor ?? AppColors.button,
+        style: FilledButton.styleFrom(
+          backgroundColor: buttonColor ?? AppColors.button,
+          foregroundColor: textColor ?? AppColors.buttonText,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
           ),
-          foregroundColor: WidgetStateProperty.all(
-            textColor ?? AppColors.buttonText,
-          ),
-          shadowColor: WidgetStateProperty.all(AppColors.lightShadow),
-          overlayColor: WidgetStateProperty.all(
-            (buttonColor ?? AppColors.button).computeLuminance() > 0.5
-                ? AppColors.darkShadow
-                : AppColors.lightShadow,
-          ),
-
-          shape: WidgetStateProperty.all(
-            RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
-          ),
+          textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
         ),
-        child: Text(
-          buttonText,
-          style: TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.w600,
-            color: textColor ?? AppColors.buttonText,
-          ),
-        ),
+        child: Text(buttonText),
       ),
     );
   }

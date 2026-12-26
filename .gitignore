@@ -117,3 +117,10 @@ app.*.symbols
 !**/ios/**/default.perspectivev3
 !/packages/flutter_tools/test/data/dart_dependencies_test/**/.packages
 !/dev/ci/**/Gemfile.lock
+
+# Firebase keys and project link stay on the developer machine (create them with `flutterfire configure`)
+lib/firebase_options.dart
+firebase.json
+firestore.live.rules
+android/app/google-services.json
+.firebaserc

@@ -98,59 +98,503 @@ abstract class AppLocalizations {
     Locale('fr'),
   ];
 
-  ///
+  /// No description provided for @login.
   ///
   /// In en, this message translates to:
   /// **'Login'**
   String get login;
 
-  ///
+  /// No description provided for @signInToContinue.
   ///
   /// In en, this message translates to:
   /// **'Sign in to continue'**
   String get signInToContinue;
 
-  ///
+  /// No description provided for @email.
   ///
   /// In en, this message translates to:
   /// **'Email'**
   String get email;
 
-  ///
+  /// No description provided for @password.
   ///
   /// In en, this message translates to:
   /// **'Password'**
   String get password;
 
-  ///
+  /// No description provided for @forgotPassword.
   ///
   /// In en, this message translates to:
   /// **'Forgot Password?'**
   String get forgotPassword;
 
-  ///
+  /// No description provided for @edemande.
   ///
   /// In en, this message translates to:
   /// **'EDEMANDE'**
   String get edemande;
 
-  ///
+  /// No description provided for @french.
   ///
   /// In en, this message translates to:
   /// **'French'**
   String get french;
 
-  ///
+  /// No description provided for @english.
   ///
   /// In en, this message translates to:
   /// **'English'**
   String get english;
 
-  ///
+  /// No description provided for @appTagline.
   ///
   /// In en, this message translates to:
-  /// **'page Content'**
-  String get pageContent;
+  /// **'Your university paperwork, online.'**
+  String get appTagline;
+
+  /// No description provided for @appPitch1.
+  ///
+  /// In en, this message translates to:
+  /// **'Request your certificates in a few clicks'**
+  String get appPitch1;
+
+  /// No description provided for @appPitch2.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow every step in real time'**
+  String get appPitch2;
+
+  /// No description provided for @appPitch3.
+  ///
+  /// In en, this message translates to:
+  /// **'No more queues at the office'**
+  String get appPitch3;
+
+  /// No description provided for @demoAccounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo accounts (password: {password})'**
+  String demoAccounts(String password);
+
+  /// No description provided for @demoNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Powered by Firebase and Gemini AI.'**
+  String get demoNotice;
+
+  /// No description provided for @enterEmailFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your e-mail first.'**
+  String get enterEmailFirst;
+
+  /// No description provided for @resetSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Password reset e-mail sent.'**
+  String get resetSent;
+
+  /// No description provided for @noAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'No account yet?'**
+  String get noAccount;
+
+  /// No description provided for @createAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Create an account'**
+  String get createAccount;
+
+  /// No description provided for @signupSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Students: register to request your documents.'**
+  String get signupSubtitle;
+
+  /// No description provided for @fullName.
+  ///
+  /// In en, this message translates to:
+  /// **'Full name'**
+  String get fullName;
+
+  /// No description provided for @badCredentials.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong e-mail or password.'**
+  String get badCredentials;
+
+  /// No description provided for @emailInUse.
+  ///
+  /// In en, this message translates to:
+  /// **'This e-mail is already used.'**
+  String get emailInUse;
+
+  /// No description provided for @weakPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Password: at least 6 characters.'**
+  String get weakPassword;
+
+  /// No description provided for @tooManyRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many attempts. Try again later.'**
+  String get tooManyRequests;
+
+  /// No description provided for @genericError.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong ({code}).'**
+  String genericError(String code);
+
+  /// No description provided for @aiAssistant.
+  ///
+  /// In en, this message translates to:
+  /// **'AI assistant'**
+  String get aiAssistant;
+
+  /// No description provided for @aiNeedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Describe your need, e.g. \"I need a paper for my visa\"'**
+  String get aiNeedHint;
+
+  /// No description provided for @aiFill.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill with AI'**
+  String get aiFill;
+
+  /// No description provided for @aiUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'The AI assistant is unavailable right now.'**
+  String get aiUnavailable;
+
+  /// No description provided for @aiReview.
+  ///
+  /// In en, this message translates to:
+  /// **'AI review'**
+  String get aiReview;
+
+  /// No description provided for @aiSaysForward.
+  ///
+  /// In en, this message translates to:
+  /// **'AI suggests forwarding:'**
+  String get aiSaysForward;
+
+  /// No description provided for @aiSaysReject.
+  ///
+  /// In en, this message translates to:
+  /// **'AI suggests rejecting:'**
+  String get aiSaysReject;
+
+  /// No description provided for @studentNeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Student\'s words: {text}'**
+  String studentNeed(String text);
+
+  /// No description provided for @fieldRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Required'**
+  String get fieldRequired;
+
+  /// No description provided for @logout.
+  ///
+  /// In en, this message translates to:
+  /// **'Log out'**
+  String get logout;
+
+  /// No description provided for @roleEtudiant.
+  ///
+  /// In en, this message translates to:
+  /// **'Student'**
+  String get roleEtudiant;
+
+  /// No description provided for @roleAssistante.
+  ///
+  /// In en, this message translates to:
+  /// **'Assistant'**
+  String get roleAssistante;
+
+  /// No description provided for @roleChefService.
+  ///
+  /// In en, this message translates to:
+  /// **'Head of department'**
+  String get roleChefService;
+
+  /// No description provided for @roleViceDoyen.
+  ///
+  /// In en, this message translates to:
+  /// **'Vice-dean'**
+  String get roleViceDoyen;
+
+  /// No description provided for @typeScolarite.
+  ///
+  /// In en, this message translates to:
+  /// **'Certificate of enrolment'**
+  String get typeScolarite;
+
+  /// No description provided for @typeReleveNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Transcript of records'**
+  String get typeReleveNotes;
+
+  /// No description provided for @typeReussite.
+  ///
+  /// In en, this message translates to:
+  /// **'Pass certificate'**
+  String get typeReussite;
+
+  /// No description provided for @typeStage.
+  ///
+  /// In en, this message translates to:
+  /// **'Internship agreement'**
+  String get typeStage;
+
+  /// No description provided for @typeCarte.
+  ///
+  /// In en, this message translates to:
+  /// **'Student card duplicate'**
+  String get typeCarte;
+
+  /// No description provided for @stageAssistante.
+  ///
+  /// In en, this message translates to:
+  /// **'With the assistant'**
+  String get stageAssistante;
+
+  /// No description provided for @stageChefService.
+  ///
+  /// In en, this message translates to:
+  /// **'With the head of department'**
+  String get stageChefService;
+
+  /// No description provided for @stageViceDoyen.
+  ///
+  /// In en, this message translates to:
+  /// **'Awaiting vice-dean signature'**
+  String get stageViceDoyen;
+
+  /// No description provided for @stageReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to collect'**
+  String get stageReady;
+
+  /// No description provided for @stageRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected'**
+  String get stageRejected;
+
+  /// No description provided for @stepSubmitted.
+  ///
+  /// In en, this message translates to:
+  /// **'Submitted'**
+  String get stepSubmitted;
+
+  /// No description provided for @stepChecked.
+  ///
+  /// In en, this message translates to:
+  /// **'Checked'**
+  String get stepChecked;
+
+  /// No description provided for @stepValidated.
+  ///
+  /// In en, this message translates to:
+  /// **'Validated'**
+  String get stepValidated;
+
+  /// No description provided for @stepSigned.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed'**
+  String get stepSigned;
+
+  /// No description provided for @helloUser.
+  ///
+  /// In en, this message translates to:
+  /// **'Hello, {name}'**
+  String helloUser(String name);
+
+  /// No description provided for @studentSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Request your documents and follow their progress.'**
+  String get studentSubtitle;
+
+  /// No description provided for @staffSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Requests waiting for your decision.'**
+  String get staffSubtitle;
+
+  /// No description provided for @newRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'New request'**
+  String get newRequest;
+
+  /// No description provided for @requestType.
+  ///
+  /// In en, this message translates to:
+  /// **'Document type'**
+  String get requestType;
+
+  /// No description provided for @motif.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason (optional)'**
+  String get motif;
+
+  /// No description provided for @submit.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit'**
+  String get submit;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @myRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'My requests'**
+  String get myRequests;
+
+  /// No description provided for @noRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'No requests yet. Create your first one!'**
+  String get noRequests;
+
+  /// No description provided for @statTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get statTotal;
+
+  /// No description provided for @statInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get statInProgress;
+
+  /// No description provided for @statReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready'**
+  String get statReady;
+
+  /// No description provided for @statRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected'**
+  String get statRejected;
+
+  /// No description provided for @statToProcess.
+  ///
+  /// In en, this message translates to:
+  /// **'To process'**
+  String get statToProcess;
+
+  /// No description provided for @statHandled.
+  ///
+  /// In en, this message translates to:
+  /// **'Handled'**
+  String get statHandled;
+
+  /// No description provided for @toProcess.
+  ///
+  /// In en, this message translates to:
+  /// **'To process'**
+  String get toProcess;
+
+  /// No description provided for @history.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get history;
+
+  /// No description provided for @nothingToProcess.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing left to process. Well done!'**
+  String get nothingToProcess;
+
+  /// No description provided for @nothingHandled.
+  ///
+  /// In en, this message translates to:
+  /// **'You have not handled any request yet.'**
+  String get nothingHandled;
+
+  /// No description provided for @forward.
+  ///
+  /// In en, this message translates to:
+  /// **'Forward'**
+  String get forward;
+
+  /// No description provided for @sign.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign'**
+  String get sign;
+
+  /// No description provided for @reject.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject'**
+  String get reject;
+
+  /// No description provided for @rejectReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason for rejection'**
+  String get rejectReason;
+
+  /// No description provided for @requestSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Request sent'**
+  String get requestSent;
+
+  /// No description provided for @requestForwarded.
+  ///
+  /// In en, this message translates to:
+  /// **'Request forwarded'**
+  String get requestForwarded;
+
+  /// No description provided for @requestSigned.
+  ///
+  /// In en, this message translates to:
+  /// **'Request signed: the student can collect it'**
+  String get requestSigned;
+
+  /// No description provided for @requestRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Request rejected'**
+  String get requestRejected;
+
+  /// No description provided for @submittedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Submitted on {date}'**
+  String submittedOn(String date);
+
+  /// No description provided for @rejectedBecause.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected by {role}: {reason}'**
+  String rejectedBecause(String role, String reason);
 }
 
 class _AppLocalizationsDelegate

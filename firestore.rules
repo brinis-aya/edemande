@@ -1,0 +1,73 @@
+rules_version = '2';
+
+// eDemande: students create and read their own requests; each staff role reads
+// all requests but may only move those at its own stage, one step forward or
+// to "rejected". Staff e-mails mirror `staffEmails` in lib/Data/demandes.dart.
+// The live project has more rules than this file: do not deploy this one over them.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function staffRole() {
+      // Safe because these accounts are created by the admin first, so nobody else can register them.
+      return request.auth != null
+        ? {
+            'assistante@univ.dz': 'assistante',
+            'chef@univ.dz': 'chefService',
+            'doyen@univ.dz': 'viceDoyen'
+          }.get(request.auth.token.email, null)
+        : null;
+    }
+
+    function nextStage(stage) {
+      return {
+        'assistante': 'chefService',
+        'chefService': 'viceDoyen',
+        'viceDoyen': 'ready'
+      }[stage];
+    }
+
+    match /edemande_requests/{id} {
+      allow read: if request.auth != null
+        && (staffRole() != null || resource.data.studentUid == request.auth.uid);
+
+      allow create: if request.auth != null
+        && staffRole() == null
+        && request.resource.data.keys().hasOnly(
+             ['studentUid', 'studentName', 'type', 'motif', 'aiNote', 'stage', 'createdAt', 'updatedAt'])
+        && request.resource.data.studentUid == request.auth.uid
+        && request.resource.data.studentName is string
+        && request.resource.data.studentName.size() <= 100
+        && request.resource.data.type in ['scolarite', 'releveNotes', 'reussite', 'stage', 'carte']
+        && request.resource.data.motif is string
+        && request.resource.data.motif.size() <= 200
+        && (!('aiNote' in request.resource.data)
+            || (request.resource.data.aiNote is string && request.resource.data.aiNote.size() <= 300))
+        && request.resource.data.stage == 'assistante'
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+
+      allow update: if staffRole() != null
+        && resource.data.stage == staffRole()
+        && request.resource.data.updatedAt == request.time
+        && (
+          (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['stage', 'updatedAt'])
+            && request.resource.data.stage == nextStage(staffRole()))
+          ||
+          (request.resource.data.diff(resource.data).affectedKeys()
+              .hasOnly(['stage', 'updatedAt', 'rejectedBy', 'rejectReason'])
+            && request.resource.data.stage == 'rejected'
+            && request.resource.data.rejectedBy == staffRole()
+            && request.resource.data.rejectReason is string
+            && request.resource.data.rejectReason.size() > 0
+            && request.resource.data.rejectReason.size() <= 200)
+        );
+
+      allow delete: if false;
+    }
+
+    // Everything else is closed.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
