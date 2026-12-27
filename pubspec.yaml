@@ -41,6 +41,9 @@ dependencies:
   firebase_auth: ^7.0.1
   cloud_firestore: ^7.1.0
   firebase_ai: ^5.1.0
+  firebase_app_check: ^0.5.1
+  web: ^1.1.1
+  barcode: ^2.2.9
 
 dev_dependencies:
   flutter_test:

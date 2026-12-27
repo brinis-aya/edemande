@@ -2,20 +2,35 @@ import 'package:edemande/Acteurs/Assistante/assistante.dart';
 import 'package:edemande/Acteurs/ChefService/chef_service.dart';
 import 'package:edemande/Acteurs/Etudiant/etudiant.dart';
 import 'package:edemande/Acteurs/ViceDoyen/vice_doyen.dart';
+import 'package:edemande/Acteurs/verify_page.dart';
 import 'package:edemande/Authentification/login.dart';
 import 'package:edemande/Data/demandes.dart';
 import 'package:edemande/Authentification/signup.dart';
 import 'package:edemande/Theme/colors/app_colors.dart';
 import 'package:edemande/firebase_options.dart';
+import 'package:firebase_app_check/firebase_app_check.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:edemande/l10n/app_localizations.dart';
+import 'package:intl/intl.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+// Public reCAPTCHA site key, only valid on brinis-aya.github.io and localhost.
+// A copy of this app on another Firebase project needs its own key.
+const recaptchaSiteKey = '6Ldw41EuAAAAANir_OtjcT3ys8aPh1PitAcRhSHa';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  if (kIsWeb) {
+    // Gemini (Firebase AI Logic) only answers apps that pass App Check.
+    await FirebaseAppCheck.instance.activate(
+      providerWeb: ReCaptchaEnterpriseProvider(recaptchaSiteKey),
+    );
+  }
+  DateFormat.useNativeDigitsByDefaultFor('ar', false); // Algeria writes 2027, not ٢٠٢٧
   await DemandeStore.instance.load();
   runApp(const MyApp());
 }
@@ -79,7 +94,7 @@ class _MyAppState extends State<MyApp> {
       debugShowCheckedModeBanner: false,
       title: 'eDemande',
       locale: _locale,
-      supportedLocales: const [Locale('en'), Locale('fr')],
+      supportedLocales: const [Locale('en'), Locale('fr'), Locale('ar')],
       localizationsDelegates: const [
         AppLocalizations.delegate,
         GlobalMaterialLocalizations.delegate,
@@ -102,6 +117,15 @@ class _MyAppState extends State<MyApp> {
         '/chef_service': (context) => _guard(Role.chefService),
         '/assistante': (context) => _guard(Role.assistante),
         '/signup': (context) => const Signup(),
+      },
+      // Opened from the QR code of a signed document: #/verify?id=<request id>
+      onGenerateRoute: (settings) {
+        final uri = Uri.parse(settings.name ?? '');
+        if (uri.path != '/verify') return null;
+        return MaterialPageRoute(
+          settings: settings,
+          builder: (_) => VerifyPage(id: uri.queryParameters['id'] ?? ''),
+        );
       },
       home: const _Home(),
     );

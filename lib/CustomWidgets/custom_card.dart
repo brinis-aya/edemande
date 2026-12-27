@@ -226,7 +226,7 @@ class RequestCard extends StatelessWidget {
                     const SizedBox(height: 2),
                     Text(
                       [
-                        '#${d.ref}',
+                        '\u2066#${d.ref}\u2069', // kept left to right inside Arabic text
                         if (showStudent) d.studentName,
                         t.submittedOn(date),
                       ].join('  ·  '),
@@ -270,15 +270,13 @@ class RequestCard extends StatelessWidget {
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Text(
-                t.rejectedBecause(
-                  d.rejectedBy?.label(t) ?? '',
-                  d.rejectReason ?? '',
-                ),
-                style: const TextStyle(color: AppColors.danger, fontSize: 13),
+                '${t.rejectedBecause(d.rejectedBy?.label(t) ?? '', d.rejectReason ?? '')}\n'
+                '${t.rejectedOn(DateFormat.yMMMd(locale).format(d.updatedAt))}',
+                style: const TextStyle(color: AppColors.danger, fontSize: 13, height: 1.4),
               ),
             )
           else
-            _Progress(d.stage),
+            _Progress(d),
           if (aiAdvice case final a?) ...[
             const SizedBox(height: 12),
             Container(
@@ -318,14 +316,18 @@ class RequestCard extends StatelessWidget {
   }
 }
 
-/// Four steps: submitted → checked (assistante) → validated (chef) → signed (vice-doyen).
+/// Four steps: submitted → checked (assistante) → validated (chef) → signed
+/// (vice-doyen), each with the day it happened when known.
 class _Progress extends StatelessWidget {
-  final Stage stage;
-  const _Progress(this.stage);
+  final Demande demande;
+  const _Progress(this.demande);
 
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context)!;
+    final stage = demande.stage;
+    final day = DateFormat.MMMd(Localizations.localeOf(context).languageCode);
+    final dates = demande.stepDates;
     final labels = [t.stepSubmitted, t.stepChecked, t.stepValidated, t.stepSigned];
     // Steps done: "submitted" is always done, then one per stage passed.
     final done = stage.index + 1;
@@ -338,7 +340,7 @@ class _Progress extends StatelessWidget {
               children: [
                 Container(
                   height: 6,
-                  margin: const EdgeInsets.only(right: 4),
+                  margin: const EdgeInsetsDirectional.only(end: 4),
                   decoration: BoxDecoration(
                     color: i < done
                         ? (stage == Stage.ready
@@ -358,6 +360,12 @@ class _Progress extends StatelessWidget {
                     fontWeight: i < done ? FontWeight.w600 : FontWeight.normal,
                   ),
                 ),
+                if (i < done && dates[i] != null)
+                  Text(
+                    day.format(dates[i]!),
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(fontSize: 11, color: AppColors.mutedText),
+                  ),
               ],
             ),
           ),

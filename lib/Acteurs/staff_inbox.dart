@@ -1,10 +1,18 @@
 import 'package:edemande/CustomWidgets/custom_card.dart';
 import 'package:edemande/CustomWidgets/custom_snackbar.dart';
+import 'package:edemande/CustomWidgets/stats_panel.dart';
 import 'package:edemande/Data/ai.dart';
 import 'package:edemande/Data/demandes.dart';
+import 'package:edemande/Data/documents.dart';
+import 'package:edemande/Data/save_file.dart';
+import 'package:edemande/Localization/labels.dart';
 import 'package:edemande/Theme/colors/app_colors.dart';
 import 'package:edemande/l10n/app_localizations.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
+
+enum _View { todo, history, stats }
 
 /// Shared page for Assistante, Chef de service and Vice-doyen: the requests
 /// waiting at this role's stage, plus the ones it already handled.
@@ -17,9 +25,17 @@ class StaffInbox extends StatefulWidget {
 }
 
 class _StaffInboxState extends State<StaffInbox> {
-  bool _showHistory = false;
+  var _view = _View.todo;
+  final _search = TextEditingController();
+  RequestType? _type;
   final _aiAdvice = <String, ({bool forward, String reason})>{};
   final _aiBusy = <String>{};
+
+  @override
+  void dispose() {
+    _search.dispose();
+    super.dispose();
+  }
 
   Future<void> _run(Future<void> Function() action, String done) async {
     try {
@@ -27,7 +43,10 @@ class _StaffInboxState extends State<StaffInbox> {
       if (mounted) CustomSnackBar.show(context, done);
     } catch (e) {
       if (mounted) {
-        CustomSnackBar.show(context, AppLocalizations.of(context)!.genericError('$e'));
+        CustomSnackBar.show(
+          context,
+          AppLocalizations.of(context)!.genericError('$e'),
+        );
       }
     }
   }
@@ -77,7 +96,10 @@ class _StaffInboxState extends State<StaffInbox> {
       ),
     );
     if (ok == true && mounted) {
-      await _run(() => DemandeStore.instance.reject(d, reason.text), t.requestRejected);
+      await _run(
+        () => DemandeStore.instance.reject(d, reason.text),
+        t.requestRejected,
+      );
     }
     reason.dispose();
   }
@@ -106,10 +128,13 @@ class _StaffInboxState extends State<StaffInbox> {
       children: (context) {
         final todo = atStage(store.all, widget.role.stage!);
         final handled = handledBy(store.all, widget.role);
-        final list = _showHistory ? handled : todo;
+        final shown = _view == _View.history ? handled : todo;
+        final list = search(shown, _search.text, _type);
         return [
           PageHeader(
-            title: t.helloUser(store.user!.name),
+            title: t.helloUser(
+              store.user?.name ?? '',
+            ), // null for one frame while signing out
             subtitle: t.staffSubtitle,
           ),
           Wrap(
@@ -131,30 +156,51 @@ class _StaffInboxState extends State<StaffInbox> {
             ],
           ),
           const SizedBox(height: 28),
-          Align(
-            alignment: Alignment.centerLeft,
-            child: SegmentedButton<bool>(
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: SegmentedButton<_View>(
               segments: [
                 ButtonSegment(
-                  value: false,
+                  value: _View.todo,
                   icon: const Icon(Icons.inbox),
                   label: Text('${t.toProcess} (${todo.length})'),
                 ),
                 ButtonSegment(
-                  value: true,
+                  value: _View.history,
                   icon: const Icon(Icons.history),
                   label: Text(t.history),
                 ),
+                ButtonSegment(
+                  value: _View.stats,
+                  icon: const Icon(Icons.bar_chart),
+                  label: Text(t.statistics),
+                ),
               ],
-              selected: {_showHistory},
-              onSelectionChanged: (s) => setState(() => _showHistory = s.first),
+              selected: {_view},
+              onSelectionChanged: (s) => setState(() => _view = s.first),
             ),
           ),
           const SizedBox(height: 16),
-          if (list.isEmpty && !store.loading)
+          if (_view == _View.stats)
+            StatsPanel(all: store.all)
+          else ...[
+            _filters(t, list),
+            const SizedBox(height: 16),
+          ],
+          if (_view == _View.stats)
+            const SizedBox.shrink()
+          else if (list.isEmpty && !store.loading)
             EmptyState(
-              icon: _showHistory ? Icons.history : Icons.celebration_outlined,
-              text: _showHistory ? t.nothingHandled : t.nothingToProcess,
+              icon: shown.isNotEmpty
+                  ? Icons.search_off
+                  : _view == _View.history
+                  ? Icons.history
+                  : Icons.celebration_outlined,
+              text: shown.isNotEmpty
+                  ? t.noMatch
+                  : _view == _View.history
+                  ? t.nothingHandled
+                  : t.nothingToProcess,
             )
           else
             for (final d in list)
@@ -162,15 +208,19 @@ class _StaffInboxState extends State<StaffInbox> {
                 demande: d,
                 showStudent: true,
                 aiAdvice: _aiAdvice[d.id],
-                actions: _showHistory
+                actions: _view == _View.history
                     ? const []
                     : [
                         TextButton.icon(
-                          onPressed: _aiBusy.contains(d.id) ? null : () => _askAi(d),
+                          onPressed: _aiBusy.contains(d.id)
+                              ? null
+                              : () => _askAi(d),
                           icon: _aiBusy.contains(d.id)
                               ? const SizedBox.square(
                                   dimension: 16,
-                                  child: CircularProgressIndicator(strokeWidth: 2),
+                                  child: CircularProgressIndicator(
+                                    strokeWidth: 2,
+                                  ),
                                 )
                               : const Icon(Icons.auto_awesome, size: 18),
                           label: Text(t.aiReview),
@@ -206,4 +256,62 @@ class _StaffInboxState extends State<StaffInbox> {
       },
     );
   }
+
+  /// Search box, document filter and CSV export of what is listed.
+  Widget _filters(AppLocalizations t, List<Demande> list) => Wrap(
+    spacing: 12,
+    runSpacing: 12,
+    crossAxisAlignment: WrapCrossAlignment.center,
+    children: [
+      SizedBox(
+        width: 320,
+        child: TextField(
+          controller: _search,
+          onChanged: (_) => setState(() {}),
+          decoration: InputDecoration(
+            isDense: true,
+            prefixIcon: const Icon(Icons.search),
+            hintText: t.searchHint,
+            filled: true,
+            fillColor: AppColors.surface,
+            border: const OutlineInputBorder(),
+          ),
+        ),
+      ),
+      SizedBox(
+        width: 260,
+        child: DropdownButtonFormField<RequestType?>(
+          initialValue: _type,
+          isExpanded: true,
+          decoration: const InputDecoration(
+            isDense: true,
+            filled: true,
+            fillColor: AppColors.surface,
+            border: OutlineInputBorder(),
+          ),
+          items: [
+            DropdownMenuItem(value: null, child: Text(t.allTypes)),
+            for (final r in RequestType.values)
+              DropdownMenuItem(
+                value: r,
+                child: Text(r.label(t), overflow: TextOverflow.ellipsis),
+              ),
+          ],
+          onChanged: (v) => setState(() => _type = v),
+        ),
+      ),
+      if (kIsWeb)
+        OutlinedButton.icon(
+          onPressed: list.isEmpty
+              ? null
+              : () => saveText(
+                  'edemande-${DateFormat('yyyy-MM-dd').format(DateTime.now())}.csv',
+                  'text/csv;charset=utf-8',
+                  requestsCsv(list, t),
+                ),
+          icon: const Icon(Icons.download, size: 18),
+          label: Text(t.exportCsv),
+        ),
+    ],
+  );
 }

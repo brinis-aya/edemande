@@ -161,6 +161,12 @@ class _LoginState extends State<Login> {
                 ),
             ],
           ),
+          const SizedBox(height: 24),
+          // Required wording, since web/index.html hides the reCAPTCHA badge.
+          Text(
+            t.recaptchaNotice,
+            style: const TextStyle(fontSize: 11, color: AppColors.mutedText),
+          ),
         ],
       ),
     );

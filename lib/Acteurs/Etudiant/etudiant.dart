@@ -2,9 +2,12 @@ import 'package:edemande/CustomWidgets/custom_card.dart';
 import 'package:edemande/CustomWidgets/custom_snackbar.dart';
 import 'package:edemande/Data/ai.dart';
 import 'package:edemande/Data/demandes.dart';
+import 'package:edemande/Data/documents.dart';
+import 'package:edemande/Data/save_file.dart';
 import 'package:edemande/Localization/labels.dart';
 import 'package:edemande/Theme/colors/app_colors.dart';
 import 'package:edemande/l10n/app_localizations.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 class Etudiant extends StatelessWidget {
@@ -31,7 +34,9 @@ class Etudiant extends StatelessWidget {
         int count(bool Function(Demande) f) => mine.where(f).length;
         return [
           PageHeader(
-            title: t.helloUser(store.user!.name),
+            title: t.helloUser(
+              store.user?.name ?? '',
+            ), // null for one frame while signing out
             subtitle: t.studentSubtitle,
           ),
           Wrap(
@@ -77,7 +82,32 @@ class Etudiant extends StatelessWidget {
           if (mine.isEmpty && !store.loading)
             EmptyState(icon: Icons.inbox_outlined, text: t.noRequests)
           else
-            for (final d in mine) RequestCard(demande: d),
+            for (final d in mine)
+              RequestCard(
+                demande: d,
+                actions: [
+                  // Only requests signed since dates are kept have a public record for the QR code.
+                  if (kIsWeb && d.stage == Stage.ready && d.signedAt != null)
+                    FilledButton.tonalIcon(
+                      onPressed: () {
+                        final lang = Localizations.localeOf(
+                          context,
+                        ).languageCode;
+                        final html = certificateHtml(
+                          d,
+                          t,
+                          lang,
+                          verifyUrl(Uri.base, d.id),
+                        );
+                        if (!openHtml(html)) {
+                          CustomSnackBar.show(context, t.popupBlocked);
+                        }
+                      },
+                      icon: const Icon(Icons.description_outlined, size: 18),
+                      label: Text(t.viewCertificate),
+                    ),
+                ],
+              ),
         ];
       },
     );
@@ -165,7 +195,11 @@ class _NewRequestDialogState extends State<NewRequestDialog> {
                   children: [
                     Row(
                       children: [
-                        const Icon(Icons.auto_awesome, color: AppColors.pending, size: 20),
+                        const Icon(
+                          Icons.auto_awesome,
+                          color: AppColors.pending,
+                          size: 20,
+                        ),
                         const SizedBox(width: 8),
                         Text(
                           t.aiAssistant,
@@ -192,7 +226,9 @@ class _NewRequestDialogState extends State<NewRequestDialog> {
                         icon: _aiBusy
                             ? const SizedBox.square(
                                 dimension: 16,
-                                child: CircularProgressIndicator(strokeWidth: 2),
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                ),
                               )
                             : const Icon(Icons.auto_awesome, size: 18),
                         label: Text(t.aiFill),
@@ -242,10 +278,7 @@ class _NewRequestDialogState extends State<NewRequestDialog> {
           onPressed: () => Navigator.pop(context),
           child: Text(t.cancel),
         ),
-        FilledButton(
-          onPressed: _sending ? null : _send,
-          child: Text(t.submit),
-        ),
+        FilledButton(onPressed: _sending ? null : _send, child: Text(t.submit)),
       ],
     );
   }

@@ -1,4 +1,3 @@
-import 'package:edemande/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:edemande/Theme/colors/app_colors.dart';
 import 'package:edemande/main.dart'; // For MyApp.setLocale
@@ -55,15 +54,10 @@ class _LanguageSelectorState extends State<LanguageSelector> {
             dropdownColor: AppColors.backgroundLight,
             isDense: true,
             borderRadius: BorderRadius.circular(12),
+            // Each language in its own name, so anyone can find theirs.
             items: [
-              DropdownMenuItem(
-                value: 'fr',
-                child: Text(AppLocalizations.of(context)!.french),
-              ),
-              DropdownMenuItem(
-                value: 'en',
-                child: Text(AppLocalizations.of(context)!.english),
-              ),
+              for (final (code, name) in const [('fr', 'Français'), ('en', 'English'), ('ar', 'العربية')])
+                DropdownMenuItem(value: code, child: Text(name)),
             ],
             onChanged: (value) {
               if (value != null) _changeLanguage(value);

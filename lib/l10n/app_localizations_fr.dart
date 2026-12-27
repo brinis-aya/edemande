@@ -272,4 +272,120 @@ class AppLocalizationsFr extends AppLocalizations {
   String rejectedBecause(String role, String reason) {
     return 'Rejetée par $role : $reason';
   }
+
+  @override
+  String get recaptchaNotice =>
+      'Ce site est protégé par reCAPTCHA. Les règles de confidentialité et les conditions d\'utilisation de Google s\'appliquent.';
+
+  @override
+  String rejectedOn(String date) {
+    return 'Rejetée le $date';
+  }
+
+  @override
+  String get viewCertificate => 'Voir l\'attestation';
+
+  @override
+  String get popupBlocked =>
+      'Votre navigateur a bloqué le nouvel onglet. Autorisez les fenêtres pop-up pour ce site, puis réessayez.';
+
+  @override
+  String certIssuedTo(String name) {
+    return 'Délivrée à $name';
+  }
+
+  @override
+  String certReason(String motif) {
+    return 'Motif : $motif';
+  }
+
+  @override
+  String certRef(String ref) {
+    return 'Référence $ref';
+  }
+
+  @override
+  String certRequested(String date) {
+    return 'Demandée le $date';
+  }
+
+  @override
+  String certSigned(String date) {
+    return 'Signée par le vice-doyen le $date';
+  }
+
+  @override
+  String get certScan =>
+      'Scannez ce code pour vérifier que le document est authentique.';
+
+  @override
+  String get certDemo =>
+      'Document de démonstration créé avec eDemande. Il n\'a aucune valeur officielle.';
+
+  @override
+  String get certPrintButton => 'Imprimer ou enregistrer en PDF';
+
+  @override
+  String get verifyTitle => 'Vérification d\'un document';
+
+  @override
+  String get verifyGenuine => 'Document authentique';
+
+  @override
+  String verifyDetails(String type, String name, String date) {
+    return '$type, délivrée à $name, signée le $date.';
+  }
+
+  @override
+  String get verifyNotFound =>
+      'Aucun document signé ne correspond à ce lien. Le lien est peut-être incomplet, ou le document n\'a pas été délivré par eDemande.';
+
+  @override
+  String get goToApp => 'Ouvrir eDemande';
+
+  @override
+  String get searchHint => 'Nom, référence ou motif';
+
+  @override
+  String get allTypes => 'Tous les documents';
+
+  @override
+  String get exportCsv => 'Exporter (CSV)';
+
+  @override
+  String get csvHeader =>
+      'Référence,Étudiant,Document,Motif,Statut,Déposée le,Signée le,Motif du rejet';
+
+  @override
+  String get noMatch => 'Aucune demande ne correspond à cette recherche.';
+
+  @override
+  String get statistics => 'Statistiques';
+
+  @override
+  String get statsByType => 'Demandes par document';
+
+  @override
+  String get statsByStage => 'Où en sont les demandes';
+
+  @override
+  String statsMeanDays(String days) {
+    return 'En moyenne, une demande signée a mis $days jours entre le dépôt et la signature.';
+  }
+
+  @override
+  String get statsUnderADay =>
+      'En moyenne, une demande est signée moins d\'un jour après son dépôt.';
+
+  @override
+  String get statsNoSigned =>
+      'Aucune demande n\'a encore été signée depuis que les dates sont enregistrées.';
+
+  @override
+  String statsRejectRate(String percent) {
+    return '$percent des demandes tranchées ont été rejetées.';
+  }
+
+  @override
+  String get arabic => 'Arabe';
 }

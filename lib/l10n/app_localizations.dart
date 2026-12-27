@@ -5,6 +5,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/intl.dart' as intl;
 
+import 'app_localizations_ar.dart';
 import 'app_localizations_en.dart';
 import 'app_localizations_fr.dart';
 
@@ -94,6 +95,7 @@ abstract class AppLocalizations {
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
+    Locale('ar'),
     Locale('en'),
     Locale('fr'),
   ];
@@ -595,6 +597,186 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Rejected by {role}: {reason}'**
   String rejectedBecause(String role, String reason);
+
+  /// No description provided for @recaptchaNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'This site is protected by reCAPTCHA. Google\'s Privacy Policy and Terms of Service apply.'**
+  String get recaptchaNotice;
+
+  /// No description provided for @rejectedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected on {date}'**
+  String rejectedOn(String date);
+
+  /// No description provided for @viewCertificate.
+  ///
+  /// In en, this message translates to:
+  /// **'View the certificate'**
+  String get viewCertificate;
+
+  /// No description provided for @popupBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Your browser blocked the new tab. Allow pop-ups for this site, then try again.'**
+  String get popupBlocked;
+
+  /// No description provided for @certIssuedTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Issued to {name}'**
+  String certIssuedTo(String name);
+
+  /// No description provided for @certReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason: {motif}'**
+  String certReason(String motif);
+
+  /// No description provided for @certRef.
+  ///
+  /// In en, this message translates to:
+  /// **'Reference {ref}'**
+  String certRef(String ref);
+
+  /// No description provided for @certRequested.
+  ///
+  /// In en, this message translates to:
+  /// **'Requested on {date}'**
+  String certRequested(String date);
+
+  /// No description provided for @certSigned.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed by the vice-dean on {date}'**
+  String certSigned(String date);
+
+  /// No description provided for @certScan.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan this code to check that the document is genuine.'**
+  String get certScan;
+
+  /// No description provided for @certDemo.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo document made with eDemande. It has no official value.'**
+  String get certDemo;
+
+  /// No description provided for @certPrintButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Print or save as PDF'**
+  String get certPrintButton;
+
+  /// No description provided for @verifyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Document check'**
+  String get verifyTitle;
+
+  /// No description provided for @verifyGenuine.
+  ///
+  /// In en, this message translates to:
+  /// **'Genuine document'**
+  String get verifyGenuine;
+
+  /// No description provided for @verifyDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'{type}, issued to {name}, signed on {date}.'**
+  String verifyDetails(String type, String name, String date);
+
+  /// No description provided for @verifyNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No signed document matches this link. The link may be incomplete, or the document was not issued by eDemande.'**
+  String get verifyNotFound;
+
+  /// No description provided for @goToApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Open eDemande'**
+  String get goToApp;
+
+  /// No description provided for @searchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Name, reference or reason'**
+  String get searchHint;
+
+  /// No description provided for @allTypes.
+  ///
+  /// In en, this message translates to:
+  /// **'All documents'**
+  String get allTypes;
+
+  /// No description provided for @exportCsv.
+  ///
+  /// In en, this message translates to:
+  /// **'Export (CSV)'**
+  String get exportCsv;
+
+  /// No description provided for @csvHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Reference,Student,Document,Reason,Status,Submitted,Signed,Reason for rejection'**
+  String get csvHeader;
+
+  /// No description provided for @noMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No request matches this search.'**
+  String get noMatch;
+
+  /// No description provided for @statistics.
+  ///
+  /// In en, this message translates to:
+  /// **'Statistics'**
+  String get statistics;
+
+  /// No description provided for @statsByType.
+  ///
+  /// In en, this message translates to:
+  /// **'Requests by document'**
+  String get statsByType;
+
+  /// No description provided for @statsByStage.
+  ///
+  /// In en, this message translates to:
+  /// **'Where requests are now'**
+  String get statsByStage;
+
+  /// No description provided for @statsMeanDays.
+  ///
+  /// In en, this message translates to:
+  /// **'On average, a signed request took {days} days from submission to signature.'**
+  String statsMeanDays(String days);
+
+  /// No description provided for @statsUnderADay.
+  ///
+  /// In en, this message translates to:
+  /// **'On average, a request is signed less than a day after it is submitted.'**
+  String get statsUnderADay;
+
+  /// No description provided for @statsNoSigned.
+  ///
+  /// In en, this message translates to:
+  /// **'No request has been signed since dates are recorded.'**
+  String get statsNoSigned;
+
+  /// No description provided for @statsRejectRate.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent} of decided requests were rejected.'**
+  String statsRejectRate(String percent);
+
+  /// No description provided for @arabic.
+  ///
+  /// In en, this message translates to:
+  /// **'Arabic'**
+  String get arabic;
 }
 
 class _AppLocalizationsDelegate
@@ -608,7 +790,7 @@ class _AppLocalizationsDelegate
 
   @override
   bool isSupported(Locale locale) =>
-      <String>['en', 'fr'].contains(locale.languageCode);
+      <String>['ar', 'en', 'fr'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
@@ -617,6 +799,8 @@ class _AppLocalizationsDelegate
 AppLocalizations lookupAppLocalizations(Locale locale) {
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
+    case 'ar':
+      return AppLocalizationsAr();
     case 'en':
       return AppLocalizationsEn();
     case 'fr':

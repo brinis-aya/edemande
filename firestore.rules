@@ -26,6 +26,19 @@ service cloud.firestore {
       }[stage];
     }
 
+    // Date field a staff stage sets when it passes a request on (see stampField in demandes.dart).
+    function stampFor(stage) {
+      return {
+        'assistante': 'checkedAt',
+        'chefService': 'validatedAt',
+        'viceDoyen': 'signedAt'
+      }[stage];
+    }
+
+    function requestBefore(id) {
+      return get(/databases/$(database)/documents/edemande_requests/$(id));
+    }
+
     match /edemande_requests/{id} {
       allow read: if request.auth != null
         && (staffRole() != null || resource.data.studentUid == request.auth.uid);
@@ -50,8 +63,13 @@ service cloud.firestore {
         && resource.data.stage == staffRole()
         && request.resource.data.updatedAt == request.time
         && (
-          (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['stage', 'updatedAt'])
-            && request.resource.data.stage == nextStage(staffRole()))
+          (request.resource.data.diff(resource.data).affectedKeys()
+              .hasOnly(['stage', 'updatedAt', stampFor(staffRole())])
+            && request.resource.data.stage == nextStage(staffRole())
+            && request.resource.data.get(stampFor(staffRole()), request.time) == request.time
+            // Signing must also publish the record the document's QR code points to.
+            && (staffRole() != 'viceDoyen'
+                || existsAfter(/databases/$(database)/documents/edemande_verify/$(id))))
           ||
           (request.resource.data.diff(resource.data).affectedKeys()
               .hasOnly(['stage', 'updatedAt', 'rejectedBy', 'rejectReason'])
@@ -63,6 +81,20 @@ service cloud.firestore {
         );
 
       allow delete: if false;
+    }
+
+    // Public record of a signed document: read one at a time by whoever holds
+    // its id (the QR code on the document), never listed, written only while
+    // the vice-dean signs that same request. Update and delete stay closed.
+    match /edemande_verify/{id} {
+      allow get: if true;
+      allow create: if staffRole() == 'viceDoyen'
+        && request.resource.data.keys().hasOnly(['type', 'studentName', 'signedAt'])
+        && requestBefore(id).data.stage == 'viceDoyen'
+        && getAfter(/databases/$(database)/documents/edemande_requests/$(id)).data.stage == 'ready'
+        && request.resource.data.type == requestBefore(id).data.type
+        && request.resource.data.studentName == requestBefore(id).data.studentName
+        && request.resource.data.signedAt == request.time;
     }
 
     // Everything else is closed.

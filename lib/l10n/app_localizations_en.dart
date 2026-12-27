@@ -270,4 +270,120 @@ class AppLocalizationsEn extends AppLocalizations {
   String rejectedBecause(String role, String reason) {
     return 'Rejected by $role: $reason';
   }
+
+  @override
+  String get recaptchaNotice =>
+      'This site is protected by reCAPTCHA. Google\'s Privacy Policy and Terms of Service apply.';
+
+  @override
+  String rejectedOn(String date) {
+    return 'Rejected on $date';
+  }
+
+  @override
+  String get viewCertificate => 'View the certificate';
+
+  @override
+  String get popupBlocked =>
+      'Your browser blocked the new tab. Allow pop-ups for this site, then try again.';
+
+  @override
+  String certIssuedTo(String name) {
+    return 'Issued to $name';
+  }
+
+  @override
+  String certReason(String motif) {
+    return 'Reason: $motif';
+  }
+
+  @override
+  String certRef(String ref) {
+    return 'Reference $ref';
+  }
+
+  @override
+  String certRequested(String date) {
+    return 'Requested on $date';
+  }
+
+  @override
+  String certSigned(String date) {
+    return 'Signed by the vice-dean on $date';
+  }
+
+  @override
+  String get certScan =>
+      'Scan this code to check that the document is genuine.';
+
+  @override
+  String get certDemo =>
+      'Demo document made with eDemande. It has no official value.';
+
+  @override
+  String get certPrintButton => 'Print or save as PDF';
+
+  @override
+  String get verifyTitle => 'Document check';
+
+  @override
+  String get verifyGenuine => 'Genuine document';
+
+  @override
+  String verifyDetails(String type, String name, String date) {
+    return '$type, issued to $name, signed on $date.';
+  }
+
+  @override
+  String get verifyNotFound =>
+      'No signed document matches this link. The link may be incomplete, or the document was not issued by eDemande.';
+
+  @override
+  String get goToApp => 'Open eDemande';
+
+  @override
+  String get searchHint => 'Name, reference or reason';
+
+  @override
+  String get allTypes => 'All documents';
+
+  @override
+  String get exportCsv => 'Export (CSV)';
+
+  @override
+  String get csvHeader =>
+      'Reference,Student,Document,Reason,Status,Submitted,Signed,Reason for rejection';
+
+  @override
+  String get noMatch => 'No request matches this search.';
+
+  @override
+  String get statistics => 'Statistics';
+
+  @override
+  String get statsByType => 'Requests by document';
+
+  @override
+  String get statsByStage => 'Where requests are now';
+
+  @override
+  String statsMeanDays(String days) {
+    return 'On average, a signed request took $days days from submission to signature.';
+  }
+
+  @override
+  String get statsUnderADay =>
+      'On average, a request is signed less than a day after it is submitted.';
+
+  @override
+  String get statsNoSigned =>
+      'No request has been signed since dates are recorded.';
+
+  @override
+  String statsRejectRate(String percent) {
+    return '$percent of decided requests were rejected.';
+  }
+
+  @override
+  String get arabic => 'Arabic';
 }

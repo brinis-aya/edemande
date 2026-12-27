@@ -14,7 +14,11 @@
   "appPitch3": "No more queues at the office",
   "demoAccounts": "Demo accounts (password: {password})",
   "@demoAccounts": {
-    "placeholders": { "password": { "type": "String" } }
+    "placeholders": {
+      "password": {
+        "type": "String"
+      }
+    }
   },
   "demoNotice": "Powered by Firebase and Gemini AI.",
   "enterEmailFirst": "Enter your e-mail first.",
@@ -29,7 +33,11 @@
   "tooManyRequests": "Too many attempts. Try again later.",
   "genericError": "Something went wrong ({code}).",
   "@genericError": {
-    "placeholders": { "code": { "type": "String" } }
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
   },
   "aiAssistant": "AI assistant",
   "aiNeedHint": "Describe your need, e.g. \"I need a paper for my visa\"",
@@ -40,7 +48,11 @@
   "aiSaysReject": "AI suggests rejecting:",
   "studentNeed": "Student's words: {text}",
   "@studentNeed": {
-    "placeholders": { "text": { "type": "String" } }
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
   },
   "fieldRequired": "Required",
   "logout": "Log out",
@@ -64,7 +76,11 @@
   "stepSigned": "Signed",
   "helloUser": "Hello, {name}",
   "@helloUser": {
-    "placeholders": { "name": { "type": "String" } }
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   },
   "studentSubtitle": "Request your documents and follow their progress.",
   "staffSubtitle": "Requests waiting for your decision.",
@@ -95,13 +111,120 @@
   "requestRejected": "Request rejected",
   "submittedOn": "Submitted on {date}",
   "@submittedOn": {
-    "placeholders": { "date": { "type": "String" } }
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
   },
   "rejectedBecause": "Rejected by {role}: {reason}",
   "@rejectedBecause": {
     "placeholders": {
-      "role": { "type": "String" },
-      "reason": { "type": "String" }
+      "role": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
     }
-  }
+  },
+  "recaptchaNotice": "This site is protected by reCAPTCHA. Google's Privacy Policy and Terms of Service apply.",
+  "rejectedOn": "Rejected on {date}",
+  "@rejectedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "viewCertificate": "View the certificate",
+  "popupBlocked": "Your browser blocked the new tab. Allow pop-ups for this site, then try again.",
+  "certIssuedTo": "Issued to {name}",
+  "@certIssuedTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "certReason": "Reason: {motif}",
+  "@certReason": {
+    "placeholders": {
+      "motif": {
+        "type": "String"
+      }
+    }
+  },
+  "certRef": "Reference {ref}",
+  "@certRef": {
+    "placeholders": {
+      "ref": {
+        "type": "String"
+      }
+    }
+  },
+  "certRequested": "Requested on {date}",
+  "@certRequested": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "certSigned": "Signed by the vice-dean on {date}",
+  "@certSigned": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "certScan": "Scan this code to check that the document is genuine.",
+  "certDemo": "Demo document made with eDemande. It has no official value.",
+  "certPrintButton": "Print or save as PDF",
+  "verifyTitle": "Document check",
+  "verifyGenuine": "Genuine document",
+  "verifyDetails": "{type}, issued to {name}, signed on {date}.",
+  "@verifyDetails": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "verifyNotFound": "No signed document matches this link. The link may be incomplete, or the document was not issued by eDemande.",
+  "goToApp": "Open eDemande",
+  "searchHint": "Name, reference or reason",
+  "allTypes": "All documents",
+  "exportCsv": "Export (CSV)",
+  "csvHeader": "Reference,Student,Document,Reason,Status,Submitted,Signed,Reason for rejection",
+  "noMatch": "No request matches this search.",
+  "statistics": "Statistics",
+  "statsByType": "Requests by document",
+  "statsByStage": "Where requests are now",
+  "statsMeanDays": "On average, a signed request took {days} days from submission to signature.",
+  "@statsMeanDays": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "statsUnderADay": "On average, a request is signed less than a day after it is submitted.",
+  "statsNoSigned": "No request has been signed since dates are recorded.",
+  "statsRejectRate": "{percent} of decided requests were rejected.",
+  "@statsRejectRate": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "arabic": "Arabic"
 }
